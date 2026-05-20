@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FMCG Factory Operations — Technical Interview Master Notebook</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --bg2: #131720;
+  --bg3: #1a2030;
+  --bg4: #212840;
+  --border: rgba(99,120,200,0.15);
+  --border2: rgba(99,120,200,0.3);
+  --accent: #4f8fff;
+  --accent2: #7c5cfc;
+  --accent3: #00d4a8;
+  --accent4: #ff6b6b;
+  --accent5: #ffa94d;
+  --text: #e8eaf0;
+  --text2: #9da8c4;
+  --text3: #6b7a9c;
+  --card: #161c2d;
+  --card2: #1c2338;
+  --glow: rgba(79,143,255,0.12);
+  --glow2: rgba(124,92,252,0.1);
+  --font: 'Sora', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+/* ===== LIGHT MODE ===== */
+body.light-mode {
+  --bg: #f0f2f8;
+  --bg2: #e8eaf2;
+  --bg3: #dde1ef;
+  --bg4: #cdd3e6;
+  --border: rgba(80,100,180,0.15);
+  --border2: rgba(80,100,180,0.3);
+  --accent: #2563eb;
+  --accent2: #6d28d9;
+  --accent3: #0891b2;
+  --accent4: #dc2626;
+  --accent5: #d97706;
+  --text: #1e2340;
+  --text2: #3d4a6b;
+  --text3: #6b7a9c;
+  --card: #e4e8f5;
+  --card2: #dae0f0;
+  --glow: rgba(37,99,235,0.1);
+  --glow2: rgba(109,40,217,0.08);
+}
+body.light-mode::before{opacity:0.15}
+body.light-mode::after{background-image:linear-gradient(rgba(37,99,235,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,0.05) 1px,transparent 1px)}
+body.light-mode .header{background:rgba(240,242,248,0.95)}
+body.light-mode .hero h1{background:linear-gradient(135deg,#1e2340 0%,var(--accent) 50%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:5px 12px;cursor:pointer;transition:all .2s;flex-shrink:0;user-select:none}
+.theme-toggle:hover{border-color:var(--accent);background:var(--bg4)}
+.theme-toggle-track{width:32px;height:18px;background:var(--bg4);border-radius:9px;position:relative;border:1px solid var(--border2);transition:background .25s}
+.theme-toggle-thumb{width:12px;height:12px;background:var(--accent);border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .25s,background .25s}
+body.light-mode .theme-toggle-thumb{transform:translateX(14px)}
+body.light-mode .theme-toggle-track{background:var(--glow);border-color:var(--accent)}
+.theme-toggle-icon{font-size:13px;line-height:1}
+.theme-toggle-label{font-family:var(--mono);font-size:10px;color:var(--text2);font-weight:600;letter-spacing:0.05em}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;overflow-x:hidden}
+
+/* Noise texture overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:0.5}
+
+/* Grid background */
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(79,143,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(79,143,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+
+/* ===== HEADER ===== */
+.header{position:sticky;top:0;z-index:500;background:rgba(13,15,20,0.95);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);padding:0 24px}
+.header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:600;white-space:nowrap;flex-shrink:0}
+.logo span{color:var(--accent3)}
+.search-wrap{flex:1;max-width:400px;position:relative}
+.search-wrap input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 16px 8px 36px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;transition:border .2s,box-shadow .2s}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px;pointer-events:none}
+.header-badges{display:flex;gap:8px;margin-left:auto}
+.badge{font-family:var(--mono);font-size:10px;padding:4px 10px;border-radius:20px;font-weight:600;letter-spacing:0.05em}
+.badge-blue{background:rgba(79,143,255,0.15);color:var(--accent);border:1px solid rgba(79,143,255,0.3)}
+.badge-green{background:rgba(0,212,168,0.1);color:var(--accent3);border:1px solid rgba(0,212,168,0.25)}
+
+/* ===== HERO ===== */
+.hero{position:relative;z-index:1;padding:60px 24px 40px;text-align:center;max-width:1400px;margin:0 auto}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(28px,4vw,48px);font-weight:700;line-height:1.15;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,var(--accent) 50%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--text2);font-size:15px;max-width:600px;margin:0 auto 32px;line-height:1.7}
+.hero-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-family:var(--mono);font-size:28px;font-weight:600;color:var(--accent);display:block}
+.stat-label{font-size:12px;color:var(--text3);margin-top:4px}
+
+/* ===== MAIN LAYOUT ===== */
+.layout{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:240px 1fr;gap:24px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+
+/* ===== SIDEBAR ===== */
+.sidebar{position:sticky;top:80px;height:calc(100vh - 100px);overflow-y:auto;padding-right:8px}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.nav-section{margin-bottom:8px}
+.nav-btn{width:100%;text-align:left;background:transparent;border:none;padding:8px 12px;border-radius:6px;color:var(--text2);font-family:var(--font);font-size:12px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .15s;position:relative}
+.nav-btn:hover{background:var(--bg3);color:var(--text)}
+.nav-btn.active{background:var(--glow);color:var(--accent);border-left:2px solid var(--accent)}
+.nav-btn .nav-num{font-family:var(--mono);font-size:10px;color:var(--text3);min-width:20px}
+.nav-btn.active .nav-num{color:var(--accent)}
+.nav-divider{height:1px;background:var(--border);margin:12px 0}
+
+/* ===== CONTENT ===== */
+.content{min-width:0}
+.section{display:none}
+.section.active{display:block}
+
+/* ===== SECTION HEADER ===== */
+.section-header{margin-bottom:32px}
+.section-tag{font-family:var(--mono);font-size:10px;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px}
+.section-title{font-size:26px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.section-num{font-family:var(--mono);font-size:14px;color:var(--accent);background:var(--glow);border:1px solid rgba(79,143,255,0.3);padding:4px 10px;border-radius:6px}
+.section-desc{color:var(--text2);font-size:14px;line-height:1.7;max-width:700px}
+
+/* ===== CONCEPT CARD ===== */
+.concept-card{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:16px;overflow:hidden;transition:border .2s}
+.concept-card:hover{border-color:var(--border2)}
+.concept-header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:12px}
+.concept-title{font-size:15px;font-weight:600;color:var(--text);flex:1}
+.concept-tag{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:4px;font-weight:600}
+.tag-ops{background:rgba(79,143,255,0.12);color:var(--accent)}
+.tag-lean{background:rgba(0,212,168,0.1);color:var(--accent3)}
+.tag-quality{background:rgba(124,92,252,0.12);color:var(--accent2)}
+.tag-maint{background:rgba(255,107,107,0.12);color:var(--accent4)}
+.tag-kpi{background:rgba(255,169,77,0.12);color:var(--accent5)}
+.concept-toggle{color:var(--text3);font-size:18px;transition:transform .25s;flex-shrink:0}
+.concept-card.open .concept-toggle{transform:rotate(180deg)}
+.concept-body{display:none;padding:0 20px 20px}
+.concept-card.open .concept-body{display:block}
+
+/* ===== GRID LAYOUTS ===== */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+@media(max-width:700px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+/* ===== INFO BLOCKS ===== */
+.info-block{background:var(--bg3);border-radius:8px;padding:16px;margin:12px 0;border-left:3px solid var(--accent)}
+.info-block.green{border-left-color:var(--accent3)}
+.info-block.purple{border-left-color:var(--accent2)}
+.info-block.red{border-left-color:var(--accent4)}
+.info-block.orange{border-left-color:var(--accent5)}
+.info-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:6px;font-weight:600}
+.info-block.green .info-label{color:var(--accent3)}
+.info-block.purple .info-label{color:var(--accent2)}
+.info-block.red .info-label{color:var(--accent4)}
+.info-block.orange .info-label{color:var(--accent5)}
+.info-block p,.info-block li{font-size:13px;color:var(--text2);line-height:1.7}
+.info-block li{margin-left:16px;margin-bottom:4px}
+
+/* ===== QA BLOCKS ===== */
+.qa-block{background:var(--bg3);border-radius:8px;overflow:hidden;margin:12px 0}
+.qa-q{padding:12px 16px;font-size:13px;font-weight:600;color:var(--text);background:var(--bg4);border-bottom:1px solid var(--border);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qa-q::after{content:'▾';color:var(--text3);transition:transform .2s;flex-shrink:0}
+.qa-block.open .qa-q::after{transform:rotate(180deg)}
+.qa-a{display:none;padding:14px 16px}
+.qa-block.open .qa-a{display:block}
+.qa-strong{background:rgba(0,212,168,0.08);border:1px solid rgba(0,212,168,0.2);border-radius:6px;padding:10px 14px;margin-bottom:10px}
+.qa-strong-label{font-family:var(--mono);font-size:10px;color:var(--accent3);margin-bottom:6px;font-weight:600;letter-spacing:0.08em}
+.qa-strong p{font-size:13px;color:var(--text2);line-height:1.7}
+.qa-weak{background:rgba(255,107,107,0.06);border:1px solid rgba(255,107,107,0.2);border-radius:6px;padding:10px 14px;margin-bottom:10px}
+.qa-weak-label{font-family:var(--mono);font-size:10px;color:var(--accent4);margin-bottom:6px;font-weight:600;letter-spacing:0.08em}
+.qa-weak p{font-size:13px;color:var(--text2);line-height:1.7}
+.qa-followup{font-size:12px;color:var(--text3);font-style:italic}
+
+/* ===== TABLES ===== */
+.data-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12px}
+.data-table th{background:var(--bg4);color:var(--accent);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border2)}
+.data-table td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top;line-height:1.5}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(79,143,255,0.04)}
+
+/* ===== FORMULA BOX ===== */
+.formula{background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:12px 16px;margin:12px 0;font-family:var(--mono);font-size:13px;color:var(--accent3);text-align:center}
+
+/* ===== FLOW DIAGRAM ===== */
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px;background:var(--bg3);border-radius:8px;margin:12px 0}
+.flow-step{background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:8px 14px;font-size:12px;color:var(--text);white-space:nowrap;flex-shrink:0}
+.flow-arrow{color:var(--accent);font-size:14px;flex-shrink:0}
+.flow-step.highlight{border-color:var(--accent4);color:var(--accent4);background:rgba(255,107,107,0.08)}
+.flow-step.green{border-color:var(--accent3);color:var(--accent3);background:rgba(0,212,168,0.06)}
+
+/* ===== WASTE CARD ===== */
+.waste-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0}
+@media(max-width:700px){.waste-grid{grid-template-columns:repeat(2,1fr)}}
+.waste-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;cursor:pointer;transition:all .2s}
+.waste-card:hover{border-color:var(--border2);background:var(--bg4);transform:translateY(-2px)}
+.waste-icon{font-size:24px;margin-bottom:8px}
+.waste-name{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.waste-abbr{font-family:var(--mono);font-size:11px;color:var(--accent3);font-weight:600}
+.waste-desc{font-size:11px;color:var(--text3);margin-top:6px;line-height:1.5}
+
+/* ===== KPI WIDGET ===== */
+.kpi-widget{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0}
+.kpi-header{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.kpi-value{font-family:var(--mono);font-size:32px;font-weight:600;color:var(--accent)}
+.kpi-label{font-size:13px;color:var(--text3)}
+.kpi-bar-wrap{background:var(--bg3);border-radius:4px;height:8px;overflow:hidden;margin:8px 0}
+.kpi-bar{height:100%;border-radius:4px;transition:width .6s ease}
+.kpi-legend{display:flex;gap:16px;font-size:11px;color:var(--text3);margin-top:8px;font-family:var(--mono)}
+.kpi-legend span::before{content:'▌ ';font-size:14px;vertical-align:middle}
+.kpi-legend .k-a::before{color:var(--accent3)}
+.kpi-legend .k-p::before{color:var(--accent)}
+.kpi-legend .k-q::before{color:var(--accent2)}
+
+/* ===== CASE STUDY ===== */
+.case-card{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:16px 0;overflow:hidden}
+.case-header{padding:16px 20px;background:var(--bg4);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.case-num{font-family:var(--mono);font-size:11px;color:var(--accent4);font-weight:600;background:rgba(255,107,107,0.1);padding:4px 10px;border-radius:4px}
+.case-title{font-size:14px;font-weight:600;color:var(--text)}
+.case-body{padding:20px}
+.case-step{display:flex;gap:12px;margin-bottom:16px}
+.case-step-num{font-family:var(--mono);font-size:11px;background:var(--glow);border:1px solid rgba(79,143,255,0.3);color:var(--accent);border-radius:4px;padding:2px 8px;height:fit-content;flex-shrink:0;margin-top:2px}
+.case-step-content{flex:1}
+.case-step-label{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.case-step-text{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* ===== BANGLA-ENGLISH MIXED ===== */
+.bn{color:var(--accent3);font-style:italic;font-size:13px;line-height:1.6;background:rgba(0,212,168,0.05);border-radius:6px;padding:10px 14px;margin:8px 0;border-left:2px solid var(--accent3)}
+
+/* ===== SIGMA LEVELS ===== */
+.sigma-bar{margin:16px 0}
+.sigma-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.sigma-label{font-family:var(--mono);font-size:12px;color:var(--text3);width:60px;flex-shrink:0}
+.sigma-track{flex:1;height:20px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.sigma-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-family:var(--mono);font-size:10px;font-weight:600;color:#fff;transition:width .8s ease}
+.sigma-stat{font-family:var(--mono);font-size:11px;color:var(--text3);width:140px;text-align:right;flex-shrink:0}
+
+/* ===== SKILL BARS ===== */
+.skill-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.skill-label{font-size:12px;color:var(--text2);width:180px;flex-shrink:0}
+.skill-track{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.skill-fill{height:100%;border-radius:3px}
+
+/* ===== TABS ===== */
+.tab-bar{display:flex;gap:4px;margin-bottom:20px;background:var(--bg3);padding:4px;border-radius:10px;width:fit-content}
+.tab-btn{padding:8px 16px;border:none;background:transparent;color:var(--text3);font-family:var(--font);font-size:12px;border-radius:7px;cursor:pointer;transition:all .15s;font-weight:500}
+.tab-btn.active{background:var(--card2);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.3)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* ===== CALLOUT ===== */
+.callout{display:flex;gap:12px;background:var(--bg3);border-radius:8px;padding:14px 16px;margin:12px 0;align-items:flex-start}
+.callout-icon{font-size:18px;flex-shrink:0;margin-top:2px}
+.callout-text{font-size:13px;color:var(--text2);line-height:1.6}
+.callout-text strong{color:var(--text);font-weight:600}
+
+/* ===== SECTION GRID ===== */
+.section-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:24px 0}
+.section-nav-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.section-nav-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+.section-nav-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.section-nav-card:nth-child(1)::before,.section-nav-card:nth-child(6)::before,.section-nav-card:nth-child(11)::before{background:var(--accent)}
+.section-nav-card:nth-child(2)::before,.section-nav-card:nth-child(7)::before,.section-nav-card:nth-child(12)::before{background:var(--accent3)}
+.section-nav-card:nth-child(3)::before,.section-nav-card:nth-child(8)::before,.section-nav-card:nth-child(13)::before{background:var(--accent2)}
+.section-nav-card:nth-child(4)::before,.section-nav-card:nth-child(9)::before,.section-nav-card:nth-child(14)::before{background:var(--accent4)}
+.section-nav-card:nth-child(5)::before,.section-nav-card:nth-child(10)::before,.section-nav-card:nth-child(15)::before{background:var(--accent5)}
+.snc-num{font-family:var(--mono);font-size:10px;color:var(--text3);margin-bottom:6px}
+.snc-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;line-height:1.4}
+.snc-count{font-family:var(--mono);font-size:10px;color:var(--text3)}
+
+/* Search highlight */
+.hl{background:rgba(79,143,255,0.3);border-radius:2px}
+
+/* ===== REVISION PILL ===== */
+.rev-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,169,77,0.1);border:1px solid rgba(255,169,77,0.3);border-radius:20px;padding:4px 12px;font-family:var(--mono);font-size:10px;color:var(--accent5);margin:4px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">FMCG_OPS <span>// TECHNICAL INTERVIEW NOTEBOOK</span></div>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="searchInput" placeholder="Search concepts, KPIs, lean tools..." oninput="doSearch(this.value)">
+    </div>
+    <div class="header-badges">
+      <span class="badge badge-blue">15 SECTIONS</span>
+      <span class="badge badge-green">100+ QA</span>
+    </div>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
+      <span class="theme-toggle-icon" id="themeIcon">🌙</span>
+      <div class="theme-toggle-track"><div class="theme-toggle-thumb"></div></div>
+      <span class="theme-toggle-label" id="themeLabel">DARK</span>
+    </button>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">// BANGLADESH FMCG INDUSTRY — PRODUCTION ENGINEERING</div>
+  <h1>Technical Interview<br>Master Notebook</h1>
+  <p>Complete preparation for factory operations, lean manufacturing, quality, maintenance & production engineering roles at Dabur, Unilever, Nestlé, BAT, Marico, ACI, Square, Akij & more.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">15</span><div class="stat-label">Core Sections</div></div>
+    <div class="stat"><span class="stat-num">100+</span><div class="stat-label">Interview Q&A</div></div>
+    <div class="stat"><span class="stat-num">20+</span><div class="stat-label">Case Studies</div></div>
+    <div class="stat"><span class="stat-num">50+</span><div class="stat-label">Concepts</div></div>
+  </div>
+</div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="nav-section">
+    <button class="nav-btn active" onclick="showSection('home',this)"><span class="nav-num">00</span>Overview</button>
+    <div class="nav-divider"></div>
+    <button class="nav-btn" onclick="showSection('s1',this)"><span class="nav-num">01</span>Factory Operations</button>
+    <button class="nav-btn" onclick="showSection('s2',this)"><span class="nav-num">02</span>Lean Manufacturing</button>
+    <button class="nav-btn" onclick="showSection('s3',this)"><span class="nav-num">03</span>Six Sigma & Quality</button>
+    <button class="nav-btn" onclick="showSection('s4',this)"><span class="nav-num">04</span>Maintenance</button>
+    <button class="nav-btn" onclick="showSection('s5',this)"><span class="nav-num">05</span>Root Cause Analysis</button>
+    <button class="nav-btn" onclick="showSection('s6',this)"><span class="nav-num">06</span>Optimization</button>
+    <button class="nav-btn" onclick="showSection('s7',this)"><span class="nav-num">07</span>KPIs & Analytics</button>
+    <button class="nav-btn" onclick="showSection('s8',this)"><span class="nav-num">08</span>Excel & Digital</button>
+    <button class="nav-btn" onclick="showSection('s9',this)"><span class="nav-num">09</span>Safety & GMP</button>
+    <button class="nav-btn" onclick="showSection('s10',this)"><span class="nav-num">10</span>Mock Interview Q&A</button>
+    <button class="nav-btn" onclick="showSection('s11',this)"><span class="nav-num">11</span>Case Studies</button>
+    <button class="nav-btn" onclick="showSection('s12',this)"><span class="nav-num">12</span>Floor Thinking</button>
+    <button class="nav-btn" onclick="showSection('s13',this)"><span class="nav-num">13</span>Industry Knowledge</button>
+    <button class="nav-btn" onclick="showSection('s14',this)"><span class="nav-num">14</span>BD Interview Reality</button>
+    <button class="nav-btn" onclick="showSection('s15',this)"><span class="nav-num">15</span>Rapid Revision</button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="content" id="mainContent">
+
+<!-- ===== HOME ===== -->
+<div class="section active" id="home">
+  <div class="section-header">
+    <div class="section-tag">// START HERE</div>
+    <h2 class="section-title">Master Notebook Overview</h2>
+    <p class="section-desc">15 sections covering every technical domain an FMCG factory interviewer can throw at you. Click any section to start.</p>
+  </div>
+  <div class="section-cards">
+    <div class="section-nav-card" onclick="showSection('s1',null)"><div class="snc-num">01</div><div class="snc-title">Factory Operations Fundamentals</div><div class="snc-count">OEE • Takt Time • Bottleneck • Cycle Time</div></div>
+    <div class="section-nav-card" onclick="showSection('s2',null)"><div class="snc-num">02</div><div class="snc-title">Lean Manufacturing</div><div class="snc-count">8 Wastes • 5S • Kaizen • Kanban • SMED</div></div>
+    <div class="section-nav-card" onclick="showSection('s3',null)"><div class="snc-num">03</div><div class="snc-title">Six Sigma & Quality</div><div class="snc-count">DMAIC • Cp/Cpk • SPC • HACCP • GMP</div></div>
+    <div class="section-nav-card" onclick="showSection('s4',null)"><div class="snc-num">04</div><div class="snc-title">Maintenance & Breakdown</div><div class="snc-count">MTBF • MTTR • PM • Predictive Maint.</div></div>
+    <div class="section-nav-card" onclick="showSection('s5',null)"><div class="snc-num">05</div><div class="snc-title">Root Cause Analysis</div><div class="snc-count">5 Why • Fishbone • Pareto • FTA</div></div>
+    <div class="section-nav-card" onclick="showSection('s6',null)"><div class="snc-num">06</div><div class="snc-title">Optimization</div><div class="snc-count">Bottleneck • Line Balancing • Capacity</div></div>
+    <div class="section-nav-card" onclick="showSection('s7',null)"><div class="snc-num">07</div><div class="snc-title">KPIs & Data Analytics</div><div class="snc-count">OEE • Yield • Throughput • Downtime %</div></div>
+    <div class="section-nav-card" onclick="showSection('s8',null)"><div class="snc-num">08</div><div class="snc-title">Excel & Digital Ops</div><div class="snc-count">Pivot • XLOOKUP • SAP • Power BI</div></div>
+    <div class="section-nav-card" onclick="showSection('s9',null)"><div class="snc-num">09</div><div class="snc-title">Safety & GMP</div><div class="snc-count">LOTO • PPE • HACCP • Food Safety</div></div>
+    <div class="section-nav-card" onclick="showSection('s10',null)"><div class="snc-num">10</div><div class="snc-title">Mock Interview Q&A</div><div class="snc-count">100+ Questions with Strong vs Weak Answers</div></div>
+    <div class="section-nav-card" onclick="showSection('s11',null)"><div class="snc-num">11</div><div class="snc-title">Factory Case Studies</div><div class="snc-count">10 Detailed Operational Scenarios</div></div>
+    <div class="section-nav-card" onclick="showSection('s12',null)"><div class="snc-num">12</div><div class="snc-title">Factory Floor Thinking</div><div class="snc-count">How production engineers actually think</div></div>
+    <div class="section-nav-card" onclick="showSection('s13',null)"><div class="snc-num">13</div><div class="snc-title">Industry Specific</div><div class="snc-count">Food • Beverage • Personal Care • Paint</div></div>
+    <div class="section-nav-card" onclick="showSection('s14',null)"><div class="snc-num">14</div><div class="snc-title">BD Interview Reality</div><div class="snc-count">What actually impresses BD interviewers</div></div>
+    <div class="section-nav-card" onclick="showSection('s15',null)"><div class="snc-num">15</div><div class="snc-title">Rapid Revision Sheets</div><div class="snc-count">One-night-before cheat sheets</div></div>
+  </div>
+  <div class="callout">
+    <div class="callout-icon">💡</div>
+    <div class="callout-text"><strong>How to use this notebook:</strong> Start with Section 1 to build operational logic. Jump to Section 10 for Q&A practice. Use Section 15 the night before. Every concept follows the same structure: Definition → Practical Example → Why Management Cares → Interview Answer → Weak Answers → Follow-ups.</div>
+  </div>
+</div>
+
+<!-- ===== SECTION 1: FACTORY OPERATIONS ===== -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 01</div>
+    <h2 class="section-title"><span class="section-num">01</span>Factory Operations Fundamentals</h2>
+    <p class="section-desc">The foundation. Every interview at every FMCG company will test this. Know these concepts like you've lived them on a production floor.</p>
+  </div>
+
+  <!-- OEE -->
+  <div class="concept-card" id="card-oee">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">OEE — Overall Equipment Effectiveness</span>
+      <span class="concept-tag tag-kpi">KPI</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="info-block">
+        <div class="info-label">Definition</div>
+        <p>OEE measures how effectively a manufacturing machine is being used. It combines three losses: Availability, Performance, and Quality.</p>
+      </div>
+      <div class="formula">OEE = Availability × Performance × Quality Rate</div>
+      <div class="formula">Availability = (Planned Time − Downtime) / Planned Time<br>Performance = (Actual Output × Ideal Cycle Time) / Available Time<br>Quality Rate = Good Units / Total Units Produced</div>
+      <div class="bn">OEE hocche ekta machine ba line koto efficient kaje lagche taar complete picture. Shudhu production count dekhlei hobe na — machine ki thikthak time chole, speed thik ache, ebong reject koto seta sob milaiye OEE ber hoy.</div>
+
+      <div class="grid-2">
+        <div class="info-block green">
+          <div class="info-label">World Class OEE</div>
+          <p>85%+ is world class.<br>65–85% is typical in most FMCG factories.<br>Below 65% means serious operational problems.</p>
+        </div>
+        <div class="info-block orange">
+          <div class="info-label">FMCG Example — Biscuit Line</div>
+          <p>Planned: 8 hrs. Breakdown: 40 min. Speed reduced to 80%. Rejected packs: 3%. OEE = 91.7% × 80% × 97% = <strong>71%</strong>. Main loss = Performance.</p>
+        </div>
+      </div>
+
+      <div class="info-block red">
+        <div class="info-label">Why Management Cares</div>
+        <p>OEE directly ties to production cost per unit. If OEE drops from 80% to 65%, you're producing 18.75% less with the same fixed cost — cost per pack goes up immediately. FMCG companies like Nestlé and Unilever track daily OEE and escalate if below threshold.</p>
+      </div>
+
+      <div class="qa-block" onclick="toggleQA(this)">
+        <div class="qa-q">Interviewer: "Our line is running 20 hours a day but we're missing targets. How would you start investigating?"</div>
+        <div class="qa-a">
+          <div class="qa-strong"><div class="qa-strong-label">✓ Strong Answer</div><p>"I'd immediately pull the OEE data for the last 2 weeks and decompose it. Is the loss coming from Availability (breakdowns, changeovers), Performance (speed loss, minor stoppages), or Quality (rejects, rework)? Each root cause requires a different intervention. For Availability — check MTBF and maintenance logs. For Performance — check speed monitoring and micro-stoppage frequency. For Quality — check defect trends by shift and by SKU. I wouldn't guess the fix until I know which of the three pillars is bleeding most."</p></div>
+          <div class="qa-weak"><div class="qa-weak-label">✗ Weak Answer (What freshers say)</div><p>"I would check if operators are working properly and increase monitoring." — This ignores the systematic OEE framework and sounds like you're blaming workers without data.</p></div>
+          <div class="qa-followup">Likely follow-up: "What's a realistic OEE for a Bangladeshi FMCG factory?" Answer: 55–70% typically, due to frequent changeovers, power issues, and older equipment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTLENECK -->
+  <div class="concept-card" id="card-bottleneck">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Bottleneck & Theory of Constraints</span>
+      <span class="concept-tag tag-ops">OPS</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="info-block">
+        <div class="info-label">Definition</div>
+        <p>The bottleneck is the process step with the lowest capacity — it limits the entire production line's throughput regardless of how fast other steps run.</p>
+      </div>
+      <div class="bn">Bottleneck hocche oi process step jeta pura production flow ke limit kore. Even upstream machine fast hok, bottleneck er capacity er beshi total output jabe na. Ek handi diye jotoi paani dhala hok, mukh chhoto hole beshi pani berobe na.</div>
+      <div class="flow">
+        <div class="flow-step green">Mixing<br><small>200 kg/hr</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step highlight">Filling<br><small>80 kg/hr ← BOTTLENECK</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step green">Labelling<br><small>150 kg/hr</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step green">Packing<br><small>120 kg/hr</small></div>
+      </div>
+      <div class="info-block purple">
+        <div class="info-label">Theory of Constraints (Goldratt's 5 Steps)</div>
+        <p>1. Identify the constraint. 2. Exploit it (get max output from it). 3. Subordinate everything else to it. 4. Elevate it (invest to increase capacity). 5. Repeat — find the new constraint.</p>
+      </div>
+      <div class="qa-block" onclick="toggleQA(this)">
+        <div class="qa-q">Interviewer: "You have a toothpaste line. Tube filling runs at 120 tubes/min but packaging only handles 90 tubes/min. What do you do?"</div>
+        <div class="qa-a">
+          <div class="qa-strong"><div class="qa-strong-label">✓ Strong Answer</div><p>"Packaging is the constraint at 90/min. First I'd verify this isn't a temporary issue — check if it's consistent across shifts. Then I'd exploit it: ensure the packaging machine has zero downtime, no minor stoppages, run it at full rated speed, and reduce its changeover time. I'd also check if a second packaging line or even a semi-manual backup could buffer. I'd NOT speed up the filling machine further — it just builds WIP inventory before the constraint, which is waste. The system output is capped at 90/min until I elevate the constraint."</p></div>
+          <div class="qa-weak"><div class="qa-weak-label">✗ Weak Answer</div><p>"I would increase the speed of the filling machine." — This is exactly wrong. It increases WIP before the bottleneck, not output.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAKT TIME -->
+  <div class="concept-card" id="card-takt">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Takt Time vs Cycle Time vs Lead Time</span>
+      <span class="concept-tag tag-ops">OPS</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="grid-2">
+        <div class="info-block">
+          <div class="info-label">Takt Time</div>
+          <p><strong>Customer demand rate.</strong> How often do you need to produce one unit to match customer demand?</p>
+          <div class="formula" style="margin:8px 0;font-size:12px">Takt = Available Time / Customer Demand</div>
+          <p>Example: 480 min/day ÷ 2400 units = <strong>12 sec Takt</strong>. You must produce 1 unit every 12 seconds.</p>
+        </div>
+        <div class="info-block green">
+          <div class="info-label">Cycle Time</div>
+          <p><strong>Your actual production rate.</strong> How long it actually takes your process to produce one unit.</p>
+          <p>If Cycle Time > Takt Time → you CANNOT meet demand.<br>If Cycle Time &lt; Takt Time → you have excess capacity (overproduction risk).</p>
+        </div>
+      </div>
+      <div class="info-block orange">
+        <div class="info-label">Lead Time</div>
+        <p>Total time from order receipt to delivery. Includes waiting, queue time, transportation — everything. Not the same as cycle time. In a biscuit factory, cycle time might be 2 hours (actual baking+packing) but lead time is 3 days (includes raw material procurement, scheduling, and dispatch queue).</p>
+      </div>
+      <div class="bn">Takt time hocche customer er rhythm — market koto fast product chay. Cycle time hocche tomar factory er rhythm — tumi koto fast banate parcho. Jodi tomar cycle time takt time er beshi hoy, tumi late delivery dibe. Jodi khoob komo hoy — overproduction er risk.</div>
+      <div class="qa-block" onclick="toggleQA(this)">
+        <div class="qa-q">Interviewer: "Explain takt time with an example from a shampoo factory."</div>
+        <div class="qa-a">
+          <div class="qa-strong"><div class="qa-strong-label">✓ Strong Answer</div><p>"In a shampoo factory, suppose the line runs 7.5 hours per day (450 minutes) and we need to produce 9,000 bottles daily. Takt time = 450 × 60 ÷ 9000 = 3 seconds per bottle. Every step in the line — filling, capping, labelling, packing — must complete its task in under 3 seconds per bottle. If the labelling machine takes 4 seconds, it's the bottleneck and will create a queue. We'd either increase labelling speed, add a second labeller, or reduce demand in that shift."</p></div>
+          <div class="qa-weak"><div class="qa-weak-label">✗ Weak Answer</div><p>"Takt time is the ideal time to make a product." — Vague, not connected to customer demand or calculation.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHANGEOVER / SMED -->
+  <div class="concept-card" id="card-changeover">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Changeover, Setup Time & WIP</span>
+      <span class="concept-tag tag-ops">OPS</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <table class="data-table">
+        <thead><tr><th>Term</th><th>Definition</th><th>Factory Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Changeover Time</strong></td><td>Time to switch production from one SKU/product to another</td><td>Switching biscuit line from Glucose Biscuit to Marie — cleaning, die change, recipe parameter reset</td></tr>
+          <tr><td><strong>Setup Time</strong></td><td>Time to prepare machine before the first good unit (often part of changeover)</td><td>Calibrating fill weight, trial runs before production start</td></tr>
+          <tr><td><strong>WIP (Work in Progress)</strong></td><td>Inventory between production stages — not yet finished goods</td><td>Toothpaste tubes filled but not yet labelled = WIP</td></tr>
+          <tr><td><strong>Downtime</strong></td><td>Any planned or unplanned time when production is stopped</td><td>Breakdown, changeover, cleaning, shift handover, meal breaks</td></tr>
+        </tbody>
+      </table>
+      <div class="info-block red">
+        <div class="info-label">Why Changeover Matters in FMCG</div>
+        <p>FMCG companies run hundreds of SKUs. A factory running 6 SKUs per line per day with 45-minute changeovers loses 270 minutes of production daily. Reducing to 15 minutes per changeover saves 180 minutes — equivalent to 37.5% more available time. This is why SMED (Single Minute Exchange of Die) is critical.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINE BALANCING -->
+  <div class="concept-card" id="card-linebal">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Line Balancing</span>
+      <span class="concept-tag tag-ops">OPS</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="info-block">
+        <div class="info-label">Definition</div>
+        <p>Distributing workload across stations so each station completes its task in approximately equal time, matching or falling below takt time. Goal: minimize idle time and eliminate bottlenecks.</p>
+      </div>
+      <div class="info-block green">
+        <div class="info-label">Beverage Bottling Example</div>
+        <p>Station 1 (Rinse): 8 sec | Station 2 (Fill): 12 sec | Station 3 (Cap): 6 sec | Station 4 (Label): 10 sec | Station 5 (Pack): 9 sec. Takt time = 10 sec. Station 2 exceeds takt time → line imbalance. Solution: split filling into two parallel fillers or add a buffer. Station 3 has 4 sec idle → can combine capping + QC inspection.</p>
+      </div>
+      <div class="formula">Line Efficiency = (Sum of All Task Times) / (Number of Stations × Cycle Time) × 100</div>
+      <div class="qa-block" onclick="toggleQA(this)">
+        <div class="qa-q">Interviewer: "How would you improve a packaging line that keeps building up inventory between stations 3 and 4?"</div>
+        <div class="qa-a">
+          <div class="qa-strong"><div class="qa-strong-label">✓ Strong Answer</div><p>"The buildup indicates station 4 is slower than station 3 — classic imbalance. I'd first time-study both stations across multiple cycles to confirm. Then identify if station 4's slowness is a machine speed issue, operator skill gap, or task overload. If it's a speed issue, I'd check if station 4 can be upgraded. If it's task overload, I'd see if any tasks can be moved to station 3 (which has idle time) or station 5. If the line cannot be rebalanced easily, I'd set a controlled WIP limit between stations 3 and 4 and use it as a signal to slow station 3 — preventing overflow and forcing attention to the real constraint."</p></div>
+          <div class="qa-weak"><div class="qa-weak-label">✗ Weak Answer</div><p>"I'd add more workers at station 4." — May work but doesn't address root cause and increases labor cost without systematic analysis.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THROUGHPUT / YIELD / SCRAP -->
+  <div class="concept-card">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Throughput, Yield, Scrap & Rework</span>
+      <span class="concept-tag tag-kpi">KPI</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <table class="data-table">
+        <thead><tr><th>Metric</th><th>Formula</th><th>FMCG Example</th><th>Management Concern</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Throughput</strong></td><td>Good units produced per unit time</td><td>1,200 shampoo bottles per hour leaving the line</td><td>Volume target achievement</td></tr>
+          <tr><td><strong>Yield</strong></td><td>Good Output / Total Input × 100</td><td>490 good packs from 500 produced = 98% yield</td><td>Raw material efficiency, cost per unit</td></tr>
+          <tr><td><strong>Scrap</strong></td><td>Units permanently discarded</td><td>Burst biscuit packs that cannot be repacked</td><td>Direct material cost loss</td></tr>
+          <tr><td><strong>Rework</strong></td><td>Units requiring additional processing before passing</td><td>Under-filled sachets brought back for top-up fill</td><td>Hidden labor + time cost, disrupts flow</td></tr>
+          <tr><td><strong>FTY (First Time Yield)</strong></td><td>Units passing first time / Total started</td><td>950 out of 1000 chocolate bars pass quality check first time</td><td>True process capability</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <div class="callout-icon">⚡</div>
+        <div class="callout-text"><strong>Rework is more dangerous than scrap in FMCG.</strong> Rework consumes line time, creates scheduling chaos, and hides quality problems. A manager who tolerates rework is masking a process problem. Strong answer: "I'd rather fix the root cause than build a rework station."</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 2: LEAN ===== -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 02</div>
+    <h2 class="section-title"><span class="section-num">02</span>Lean Manufacturing</h2>
+    <p class="section-desc">The most-tested topic in FMCG interviews. Every company — Unilever to local PRAN — asks about lean. Know DOWNTIME cold. Know why lean fails even harder.</p>
+  </div>
+
+  <!-- 8 WASTES -->
+  <div class="concept-card open" id="card-8waste">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">8 Wastes — DOWNTIME Framework</span>
+      <span class="concept-tag tag-lean">LEAN</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="bn">Lean manufacturing er core idea hocche — value add kore na emon shob activity ke waste bole consider koro ebong eliminate koro. DOWNTIME acronym diye 8 ta waste mone rakha jay.</div>
+      <div class="waste-grid">
+        <div class="waste-card"><div class="waste-icon">🔴</div><div class="waste-abbr">D — Defects</div><div class="waste-name">Defects & Rework</div><div class="waste-desc">Products that fail quality. Biscuit underweight, shampoo underfill, leaking tube seal.</div></div>
+        <div class="waste-card"><div class="waste-icon">📦</div><div class="waste-abbr">O — Overproduction</div><div class="waste-name">Making too much</div><div class="waste-desc">Producing before demand. Worst waste — creates all other wastes. Extra inventory, storage cost, risk of expiry.</div></div>
+        <div class="waste-card"><div class="waste-icon">⏳</div><div class="waste-abbr">W — Waiting</div><div class="waste-name">Idle Time</div><div class="waste-desc">Operator waiting for machine, material waiting for operator, WIP waiting in queue between stations.</div></div>
+        <div class="waste-card"><div class="waste-icon">🧠</div><div class="waste-abbr">N — Non-utilized Talent</div><div class="waste-name">Skills Wasted</div><div class="waste-desc">Operator has better ideas but not asked. IPE graduate doing data entry. Engineer stuck in admin work.</div></div>
+        <div class="waste-card"><div class="waste-icon">🚛</div><div class="waste-abbr">T — Transportation</div><div class="waste-name">Unnecessary Movement</div><div class="waste-desc">Moving raw material across factory unnecessarily. Long fork-lift routes. Poorly planned factory layout.</div></div>
+        <div class="waste-card"><div class="waste-icon">📊</div><div class="waste-abbr">I — Inventory</div><div class="waste-name">Excess Stock</div><div class="waste-desc">Raw material, WIP, or finished goods beyond what's needed. Ties capital, risks expiry, hides problems.</div></div>
+        <div class="waste-card"><div class="waste-icon">🚶</div><div class="waste-abbr">M — Motion</div><div class="waste-name">Unnecessary Movement</div><div class="waste-desc">Operator walking 10 steps to pick a component that should be at arm's reach. Ergonomic redesign needed.</div></div>
+        <div class="waste-card"><div class="waste-icon">⚙️</div><div class="waste-abbr">E — Extra Processing</div><div class="waste-name">Over-processing</div><div class="waste-desc">Polishing a surface that will be hidden. Double-checking already inspected items. More steps than required.</div></div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQA(this)">
+        <div class="qa-q">Interviewer: "Walk me through a waste you personally identified or would identify in a biscuit factory."</div>
+        <div class="qa-a">
+          <div class="qa-strong"><div class="qa-strong-label">✓ Strong Answer</div><p>"During a production floor observation I noticed operators at the packaging station walking 8–10 steps repeatedly to pick cartons from a central pallet. That's Motion waste. I'd propose a line-side kanban rack where empty cartons are replenished by a material handler, keeping cartons within arm's reach of the packaging operator. This simple change can recover 4–6 minutes per operator per hour — on a 10-person packaging line running 2 shifts, that's over 160 operator-minutes recovered daily without any capital investment."</p></div>
+          <div class="qa-weak"><div class="qa-weak-label">✗ Weak Answer</div><p>"I would reduce defects by improving quality control." — Generic. Doesn't reference DOWNTIME, doesn't show observation-based thinking.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5S -->
+  <div class="concept-card" id="card-5s">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">5S — Foundation of Factory Discipline</span>
+      <span class="concept-tag tag-lean">LEAN</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <table class="data-table">
+        <thead><tr><th>S</th><th>Japanese</th><th>English</th><th>FMCG Factory Application</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1S</strong></td><td>Seiri</td><td>Sort</td><td>Remove all unnecessary items from work area. Old jigs, broken tools, obsolete spares — all tagged Red and removed. Paint factory: dispose of expired pigment containers.</td></tr>
+          <tr><td><strong>2S</strong></td><td>Seiton</td><td>Set in Order</td><td>A place for everything, everything in its place. Tools shadow-boarded. Spare parts labeled. Frequency of use determines distance from workstation.</td></tr>
+          <tr><td><strong>3S</strong></td><td>Seiso</td><td>Shine</td><td>Clean as inspection. Operator cleans their own machine. Cleaning reveals leaks, cracks, abnormal wear early — prevents breakdown.</td></tr>
+          <tr><td><strong>4S</strong></td><td>Seiketsu</td><td>Standardize</td><td>Create SOPs for 1S–3S. Photo standards, cleaning checklists, audit forms. Prevents reverting to old habits.</td></tr>
+          <tr><td><strong>5S</strong></td><td>Shitsuke</td><td>Sustain</td><td>The hardest S. Weekly audits, management walkthrough, KPI boards visible. Culture change — not a one-time exercise.</td></tr>
+        </tbody>
+      </table>
+      <div class="info-block red">
+        <div class="info-label">Why 5S implementations fail in Bangladesh FMCG</div>
+        <ul>
+          <li>Treated as a one-time cleaning drive, not a system</li>
+          <li>Management launches it but doesn't sustain audit pressure</li>
+          <li>Operators not trained on the WHY — they see it as extra work</li>
+          <li>No visual management standards — people don't know what "good" looks like</li>
+          <li>4S (standardize) is skipped entirely — no audit checklists</li>
+        </ul>
+      </div>
+      <div class="qa-block" onclick="toggleQA(this)">
+        <div class="qa-q">Interviewer: "You join a factory where 5S was implemented 2 years ago but the floor is messy again. What happened and what do you do?"</div>
+        <div class="qa-a">
+          <div class="qa-strong"><div class="qa-strong-label">✓ Strong Answer</div><p>"Classic 4S and 5S failure. The Sort, Set, and Shine were probably done well initially but the Standardize step was weak — no audit checklists, no visual standards. Without Sustain mechanisms (weekly audits, score boards, management gemba walks), 5S becomes a one-time event. I'd restart by doing a gap assessment — photograph current vs standard. Then rebuild the 4S layer: create photo-based cleaning standards for each area. Re-train operators on WHY 5S matters (finding a leak during cleaning = prevented breakdown). Set up weekly 5S scores, visible on the floor, with department ownership. Make it competitive between shifts."</p></div>
+          <div class="qa-weak"><div class="qa-weak-label">✗ Weak Answer</div><p>"I'd do 5S again from scratch." — Shows no understanding of why it failed or how to sustain it.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KAIZEN / KANBAN / JIT -->
+  <div class="concept-card" id="card-kaizen">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Kaizen, Kanban & JIT</span>
+      <span class="concept-tag tag-lean">LEAN</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="grid-2">
+        <div class="info-block">
+          <div class="info-label">Kaizen — Continuous Improvement</div>
+          <p><strong>Concept:</strong> Small, incremental improvements done by everyone, every day. Not a one-time project.</p>
+          <p><strong>Factory Application:</strong> Operator suggests changing the carton orientation to reduce reaching distance. Team implements in 30 minutes. Saves 2 sec/cycle. Multiplied across a shift = significant gain.</p>
+          <p><strong>Kaizen Blitz:</strong> Focused 3–5 day rapid improvement event on a specific problem area.</p>
+        </div>
+        <div class="info-block green">
+          <div class="info-label">Kanban — Pull Signal System</div>
+          <p><strong>Concept:</strong> A visual signal that triggers replenishment. Nothing is produced or moved until a Kanban signal is generated by downstream consumption.</p>
+          <p><strong>Factory Application:</strong> When the shampoo filling line's label rack reaches minimum level (yellow zone), a Kanban card is sent to the store — labels are replenished. No over-ordering, no stockout.</p>
+        </div>
+      </div>
+      <div class="info-block orange">
+        <div class="info-label">JIT — Just in Time</div>
+        <p>Materials arrive exactly when needed, in the right quantity, at the right place. Eliminates Inventory waste. <strong>Challenge in Bangladesh:</strong> Supply chain reliability is lower, port delays are common, so pure JIT is risky. Companies maintain safety stock alongside JIT logic.</p>
+      </div>
+      <div class="info-block purple">
+        <div class="info-label">Poka-Yoke — Mistake Proofing</div>
+        <p>Design the process so mistakes are impossible or immediately obvious. Example: Wrong-sized cap cannot be fitted on a different bottle variant (physical poka-yoke). Sensor rejects bottles without caps before labelling (automated poka-yoke). FMCG applications: checkweighers, vision systems, cap torque sensors.</p>
+      </div>
+      <div class="bn">Poka-yoke mane hocche process ta emon bhabe design kora jekhane bhul kora physically impossible, othoba bhul hole turontoi detect hoy. Ek ta practical example: Airtel SIM tray — notch thaka te wrong orientation diye dhukano jay na. Factory te: if a bottle is not properly sealed, sensor automatically rejects it before it goes to labelling.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 3: SIX SIGMA ===== -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 03</div>
+    <h2 class="section-title"><span class="section-num">03</span>Six Sigma & Quality</h2>
+    <p class="section-desc">Quality is the non-negotiable in FMCG. Consumer brand damage from one quality failure outweighs years of savings. Know DMAIC inside out. Know why it's not just statistics.</p>
+  </div>
+
+  <!-- SIGMA LEVELS -->
+  <div class="concept-card open">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Six Sigma — Sigma Levels & DMAIC</span>
+      <span class="concept-tag tag-quality">QUALITY</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="info-block">
+        <div class="info-label">What is Six Sigma?</div>
+        <p>A data-driven methodology to reduce process variation and defects to 3.4 defects per million opportunities (DPMO). Named after the 6th standard deviation (σ) from the mean to the specification limit.</p>
+      </div>
+      <div class="sigma-bar">
+        <div class="sigma-row"><span class="sigma-label">1 Sigma</span><div class="sigma-track"><div class="sigma-fill" style="width:10%;background:#E24B4A">1σ</div></div><span class="sigma-stat">690,000 DPMO / 31% yield</span></div>
+        <div class="sigma-row"><span class="sigma-label">2 Sigma</span><div class="sigma-track"><div class="sigma-fill" style="width:25%;background:#EF9F27">2σ</div></div><span class="sigma-stat">308,000 DPMO / 69% yield</span></div>
+        <div class="sigma-row"><span class="sigma-label">3 Sigma</span><div class="sigma-track"><div class="sigma-fill" style="width:45%;background:#BA7517">3σ</div></div><span class="sigma-stat">66,800 DPMO / 93.3% yield</span></div>
+        <div class="sigma-row"><span class="sigma-label">4 Sigma</span><div class="sigma-track"><div class="sigma-fill" style="width:62%;background:#3B8BD4">4σ</div></div><span class="sigma-stat">6,210 DPMO / 99.4% yield</span></div>
+        <div class="sigma-row"><span class="sigma-label">5 Sigma</span><div class="sigma-track"><div class="sigma-fill" style="width:78%;background:#1D9E75">5σ</div></div><span class="sigma-stat">233 DPMO / 99.98% yield</span></div>
+        <div class="sigma-row"><span class="sigma-label">6 Sigma</span><div class="sigma-track"><div class="sigma-fill" style="width:95%;background:#4f8fff">6σ</div></div><span class="sigma-stat">3.4 DPMO / 99.9997% yield</span></div>
+      </div>
+      <div class="bn">Most Bangladeshi FMCG factories operate around 3–4 sigma. World class pharma and food companies target 5–6 sigma. Ek 3-sigma factory te 66,800 packs diye 1 ta defect. 6-sigma factory te 1 million packs e 3.4 ta defect. Difference ta enormous.</div>
+
+      <div class="info-block purple">
+        <div class="info-label">DMAIC — The Six Sigma Problem Solving Roadmap</div>
+        <div style="margin-top:8px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div style="background:rgba(79,143,255,0.1);border:1px solid rgba(79,143,255,0.25);border-radius:6px;padding:10px 14px;flex:1;min-width:100px">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:4px">DEFINE</div>
+              <p style="font-size:12px;color:var(--text2)">Define the problem, scope, goals, customer requirements (CTQs). Project charter. Who is the customer? What is defect?</p>
+            </div>
+            <div style="background:rgba(124,92,252,0.1);border:1px solid rgba(124,92,252,0.25);border-radius:6px;padding:10px 14px;flex:1;min-width:100px">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--accent2);margin-bottom:4px">MEASURE</div>
+              <p style="font-size:12px;color:var(--text2)">Measure current process performance. Collect baseline data. Validate measurement system. Calculate baseline sigma level.</p>
+            </div>
+            <div style="background:rgba(0,212,168,0.08);border:1px solid rgba(0,212,168,0.2);border-radius:6px;padding:10px 14px;flex:1;min-width:100px">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--accent3);margin-bottom:4px">ANALYZE</div>
+              <p style="font-size:12px;color:var(--text2)">Find root causes. Fishbone, 5-Why, Pareto, regression. Verify causes with data — don't assume.</p>
+            </div>
+            <div style="background:rgba(255,169,77,0.08);border:1px solid rgba(255,169,77,0.2);border-radius:6px;padding:10px 14px;flex:1;min-width:100px">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--accent5);margin-bottom:4px">IMPROVE</div>
+              <p style="font-size:12px;color:var(--text2)">Generate, test, implement solutions. Pilot before full rollout. Validate improvement with data.</p>
+            </div>
+            <div style="background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.2);border-radius:6px;padding:10px 14px;flex:1;min-width:100px">
+              <div style="font-family:var(--mono);font-size:10px;color:var(--accent4);margin-bottom:4px">CONTROL</div>
+              <p style="font-size:12px;color:var(--text2)">Sustain improvements. SPC charts, updated SOPs, control plans, handover to operations team.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-block" onclick="toggleQA(this)">
+        <div class="qa-q">Interviewer: "Our toothpaste fill weight is showing high variation — some packs are 5% underweight. Walk me through how you'd apply DMAIC."</div>
+        <div class="qa-a">
+          <div class="qa-strong"><div class="qa-strong-label">✓ Strong Answer</div><p>"<strong>Define:</strong> Problem is fill weight variation on the 150g toothpaste line. CTQ: fill weight must be 150g ±3g. Current defect: packs outside this range. <strong>Measure:</strong> Collect 100 fill weight samples per shift for 5 days. Calculate mean, standard deviation, Cpk. Check if measurement system (weighing scale) is calibrated. <strong>Analyze:</strong> Run Pareto — is the issue in specific shifts, specific nozzles, or temperature-related? Fishbone: Machine (nozzle wear, pump pressure variation), Method (timing parameters), Material (viscosity variation), Man (operator setup differences), Environment (temperature affecting viscosity). <strong>Improve:</strong> If pump pressure is root cause — install pressure regulators. If nozzle wear — schedule periodic nozzle replacement. Pilot for 1 week. <strong>Control:</strong> Set up a checkweigher on the line for 100% inline inspection, update SOP with nozzle replacement frequency, monitor via SPC chart daily."</p></div>
+          <div class="qa-weak"><div class="qa-weak-label">✗ Weak Answer</div><p>"I'd adjust the filling machine settings and monitor for a few days." — No structured methodology, no data collection, no root cause verification.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CP CPK -->
+  <div class="concept-card" id="card-cpcpk">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Cp, Cpk & Process Capability</span>
+      <span class="concept-tag tag-quality">QUALITY</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="formula">Cp = (USL − LSL) / (6σ)   |   Cpk = min[(USL − μ)/3σ, (μ − LSL)/3σ]</div>
+      <table class="data-table">
+        <thead><tr><th>Value</th><th>Meaning</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>Cpk &lt; 1.0</td><td>Process NOT capable — producing defects</td><td>Urgent improvement needed</td></tr>
+          <tr><td>Cpk = 1.0–1.33</td><td>Marginally capable — borderline</td><td>Monitor closely, improve</td></tr>
+          <tr><td>Cpk = 1.33–1.67</td><td>Capable — satisfactory</td><td>Maintain and monitor</td></tr>
+          <tr><td>Cpk ≥ 1.67</td><td>Highly capable — world class</td><td>Consider tightening spec for next level</td></tr>
+        </tbody>
+      </table>
+      <div class="info-block orange">
+        <div class="info-label">Cp vs Cpk — The Key Difference</div>
+        <p>Cp tells you if the process spread fits within the specification. Cpk tells you if the process is ALSO centered. High Cp but low Cpk means you have a centering problem — your process is shifted off-target. In a shampoo fill operation, Cp=1.5 but Cpk=0.8 means you're capable but filling off-center — likely over-filling (wasting material).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QA vs QC + Tools -->
+  <div class="concept-card">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">QA vs QC, GMP & HACCP</span>
+      <span class="concept-tag tag-quality">QUALITY</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="grid-2">
+        <div class="info-block">
+          <div class="info-label">QA — Quality Assurance</div>
+          <p>Prevention-focused. Building quality INTO the process. SOPs, training, process design, audits, GMP compliance. QA says: "We designed the process to prevent defects."</p>
+        </div>
+        <div class="info-block green">
+          <div class="info-label">QC — Quality Control</div>
+          <p>Detection-focused. Checking output against standards. Inspection, sampling, testing, rejection. QC says: "We checked the product after making it."</p>
+        </div>
+      </div>
+      <div class="callout"><div class="callout-icon">🎯</div><div class="callout-text"><strong>Interview trap:</strong> Many freshers mix up QA and QC. The strong answer: "World-class FMCG companies invest more in QA than QC. Catching defects at QC is already a failure — the product was made wrong. Better to prevent it through QA. We should move left on the quality chain."</div></div>
+      <div class="info-block purple">
+        <div class="info-label">HACCP — For Food & Beverage Factories</div>
+        <p><strong>Hazard Analysis and Critical Control Points.</strong> A systematic approach to identify, evaluate, and control food safety hazards. Mandatory for Nestlé, Coca-Cola, ACI Foods, Olympic, Arla. 7 Principles: Hazard Analysis → Identify CCPs → Establish Critical Limits → Monitoring System → Corrective Actions → Verification → Documentation.</p>
+      </div>
+      <div class="info-block orange">
+        <div class="info-label">GMP — Good Manufacturing Practice</div>
+        <p>Minimum standards for manufacturing quality products safely. Covers: facility hygiene, equipment calibration, personnel training, documentation, pest control, water quality. Required by BFSA (Bangladesh Food Safety Authority) for food companies. Pharma companies follow cGMP (current GMP) — more stringent version.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 4: MAINTENANCE ===== -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 04</div>
+    <h2 class="section-title"><span class="section-num">04</span>Maintenance & Breakdown Management</h2>
+    <p class="section-desc">Production engineers don't fix machines — but they coordinate everything when one breaks. Your job is to minimize downtime and prevent repeats.</p>
+  </div>
+
+  <div class="concept-card open">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Maintenance Types & MTBF/MTTR</span>
+      <span class="concept-tag tag-maint">MAINT</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <table class="data-table">
+        <thead><tr><th>Type</th><th>When</th><th>FMCG Example</th><th>Advantage</th><th>Risk</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Breakdown (Reactive)</strong></td><td>After failure</td><td>Filler pump fails mid-shift</td><td>No upfront cost</td><td>Unplanned downtime, urgent repair cost, safety risk</td></tr>
+          <tr><td><strong>Preventive (PM)</strong></td><td>Scheduled intervals</td><td>Belt replacement every 500 hrs, weekly lubrication</td><td>Planned downtime, predictable cost</td><td>May replace parts before they fail (over-maintenance)</td></tr>
+          <tr><td><strong>Predictive (PdM)</strong></td><td>Condition monitoring signals</td><td>Vibration sensor shows bearing wear — replace before failure</td><td>Minimizes unnecessary replacement</td><td>Sensor cost, requires skill to interpret data</td></tr>
+          <tr><td><strong>Autonomous (AM)</strong></td><td>Operator-led daily checks</td><td>Operator checks oil level, cleans, checks for abnormal sounds</td><td>Builds ownership, finds issues early</td><td>Requires operator training</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="info-block">
+          <div class="info-label">MTBF — Mean Time Between Failures</div>
+          <div class="formula" style="font-size:12px;margin:8px 0">MTBF = Total Uptime / Number of Failures</div>
+          <p>Higher MTBF = more reliable machine. If a biscuit oven has 2 breakdowns in 800 hours of running, MTBF = 400 hrs. Use MTBF to schedule PM before likely failure.</p>
+        </div>
+        <div class="info-block red">
+          <div class="info-label">MTTR — Mean Time To Repair</div>
+          <div class="formula" style="font-size:12px;margin:8px 0">MTTR = Total Repair Time / Number of Failures</div>
+          <p>Lower MTTR = faster response. Improve MTTR by: pre-stocked spares, trained technicians, documented troubleshooting guides, spare parts management system.</p>
+        </div>
+      </div>
+
+      <div class="formula">Machine Availability = MTBF / (MTBF + MTTR) × 100</div>
+
+      <div class="qa-block" onclick="toggleQA(this)">
+        <div class="qa-q">Interviewer: "It's 2 PM on a Monday. You're 6 hours into an 8-hour production run targeting 10,000 units. The main filling machine breaks down. What do you do?"</div>
+        <div class="qa-a">
+          <div class="qa-strong"><div class="qa-strong-label">✓ Strong Answer — Structured Breakdown Response</div><p>"Immediate response: 1) Confirm breakdown — is it electrical or mechanical? Can operator fix it (loose sensor, jammed conveyor)? If not, call maintenance immediately. 2) Communicate: Inform line supervisor and production manager — estimated downtime unknown, needs assessment. 3) Assess impact: Current output = ~7,500 units (6 hrs × ~1,250/hr). Remaining target = 2,500 units. Available time after repair? 4) Mitigation options: Can overtime be authorized? Is there a backup filler or manual fill option? Should we prioritize specific SKUs? 5) Document: Start the breakdown log — time, nature of fault, response time. 6) Root cause: Once repaired, ensure maintenance does root cause analysis — not just fix and run. Ask: Was this failure in the PM schedule? Was the last PM done properly? Was there a warning sign we missed?"</p></div>
+          <div class="qa-weak"><div class="qa-weak-label">✗ Weak Answer</div><p>"I'd call maintenance and wait for them to fix it." — Passive. Shows no production management thinking, no impact assessment, no escalation judgment.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 5: RCA ===== -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 05</div>
+    <h2 class="section-title"><span class="section-num">05</span>Root Cause Analysis & Problem Solving</h2>
+    <p class="section-desc">The ability to find WHY — not just fix symptoms — separates engineers who move up from those who stay on the floor forever.</p>
+  </div>
+
+  <div class="concept-card open">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">5 Why Analysis — Practical Use</span>
+      <span class="concept-tag tag-quality">QUALITY</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="info-block">
+        <div class="info-label">The Method</div>
+        <p>Ask "Why?" five times until you reach the root cause — not a symptom. The goal is to reach the systemic cause, not to assign blame.</p>
+      </div>
+      <div class="bn">5-Why er key failure: manush jabe giye "operator mistake" ba "machine old" te theke jay. Ota symptom, root cause na. Real 5-why te poushte hobe system-level failure — keno ki training chilo na, keno ki PM schedule te etai chilo na.</div>
+      <div class="case-card">
+        <div class="case-header"><span class="case-num">CASE</span><span class="case-title">Problem: 200 cartons of shampoo rejected for leaking caps</span></div>
+        <div class="case-body">
+          <div class="case-step"><span class="case-step-num">WHY 1</span><div class="case-step-content"><div class="case-step-label">Why did the caps leak?</div><div class="case-step-text">The torque applied to the caps was insufficient — they weren't sealed tightly enough.</div></div></div>
+          <div class="case-step"><span class="case-step-num">WHY 2</span><div class="case-step-content"><div class="case-step-label">Why was torque insufficient?</div><div class="case-step-text">The capping machine torque was set 15% below specification.</div></div></div>
+          <div class="case-step"><span class="case-step-num">WHY 3</span><div class="case-step-content"><div class="case-step-label">Why was the torque setting incorrect?</div><div class="case-step-text">The shift operator changed it to run faster during a demand surge without documenting.</div></div></div>
+          <div class="case-step"><span class="case-step-num">WHY 4</span><div class="case-step-content"><div class="case-step-label">Why could the operator change machine settings without approval?</div><div class="case-step-text">There is no lock-out protocol for machine parameters. Settings are accessible without authorization.</div></div></div>
+          <div class="case-step"><span class="case-step-num">WHY 5</span><div class="case-step-content"><div class="case-step-label">Why is there no parameter lock-out protocol?</div><div class="case-step-text"><strong>ROOT CAUSE:</strong> The SOP for capping machine operation does not include parameter control limits, and there is no management of change (MOC) process for machine settings.</div></div></div>
+          <div class="info-block green" style="margin-top:16px">
+            <div class="info-label">CAPA — Corrective & Preventive Action</div>
+            <p><strong>Corrective:</strong> Recall and inspect all packs from the affected batch. Set torque back to specification immediately.<br><strong>Preventive:</strong> Update capping SOP with critical parameter limits. Install password-protected parameter lock on capping machine. Create MOC form for any machine parameter change. Train all shift operators.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Fishbone (Ishikawa) Diagram</span>
+      <span class="concept-tag tag-quality">QUALITY</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="info-block">
+        <div class="info-label">6M Framework</div>
+        <p>Structure potential causes under 6 categories. Use in a team brainstorm before data analysis.</p>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Category</th><th>Meaning</th><th>FMCG Example (Underweight Biscuits)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Machine</strong></td><td>Equipment, tooling</td><td>Depositor nozzle worn out, dough pump inconsistent</td></tr>
+          <tr><td><strong>Method</strong></td><td>Process, procedure</td><td>Dough mixing time not standardized, operator doesn't follow SOP</td></tr>
+          <tr><td><strong>Material</strong></td><td>Raw materials, components</td><td>Flour moisture content varies by batch, fat melting point inconsistent</td></tr>
+          <tr><td><strong>Man</strong></td><td>People, skills</td><td>New operator on depositor, no refresher training, shift fatigue</td></tr>
+          <tr><td><strong>Measurement</strong></td><td>Inspection, calibration</td><td>Checkweigher out of calibration, wrong sampling frequency</td></tr>
+          <tr><td><strong>Mother Nature/Environment</strong></td><td>Temperature, humidity</td><td>Dough viscosity changes in hot season, HVAC system breakdown</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><div class="callout-icon">🎯</div><div class="callout-text"><strong>Key interviewer trap:</strong> "What's the most common root cause in FMCG?" Wrong answer: "Machine problems." Correct answer: "The most common SYSTEM-level root cause is inadequate SOPs or inconsistent SOP adherence — which spans all 6M categories."</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 6: OPTIMIZATION ===== -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 06</div>
+    <h2 class="section-title"><span class="section-num">06</span>Optimization & Productivity Improvement</h2>
+    <p class="section-desc">This is where engineering thinking turns into business value. Interviewers want to see structured thinking, not just a list of improvement ideas.</p>
+  </div>
+
+  <div class="concept-card open">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Optimization Framework: The 7-Step Engineering Approach</span>
+      <span class="concept-tag tag-ops">OPS</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="bn">Jodi interviewer bole "resources ache kintu target miss hocche — ki korbe?", eki sunge shob analyze korte hobe. Guess korle fail. Data er sathe systematic thinking hobe.</div>
+      <div class="flow">
+        <div class="flow-step green">1. Define Problem</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step green">2. Collect Data</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step green">3. Find Bottleneck</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step highlight">4. Root Cause</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step green">5. Solutions</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step green">6. Implement</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step green">7. Sustain</div>
+      </div>
+      <div class="qa-block" onclick="toggleQA(this)">
+        <div class="qa-q">Scenario: A paint manufacturing line has all operators present, all machines running, yet only achieving 65% of daily production target. What is your approach?</div>
+        <div class="qa-a">
+          <div class="qa-strong"><div class="qa-strong-label">✓ Strong Engineering Response</div>
+          <p><strong>Step 1 — Define:</strong> Gap = 35% below target. Is this today's problem or chronic? Pull last 2 weeks of data first.<br><br>
+          <strong>Step 2 — Data Collection:</strong> Split the 35% loss into categories: Is it Availability (machine downtime, changeovers), Performance (speed loss, micro-stoppages), or Quality (rejects, rework)? This is the OEE loss analysis.<br><br>
+          <strong>Step 3 — Time Study:</strong> Walk the line for 4 hours with a stopwatch. Record every delay. Categorize by type. You will often find: 8% from micro-stoppages nobody tracks, 12% from slow manual material handling, 10% from unplanned quality checks, 5% from shift handover gap.<br><br>
+          <strong>Step 4 — Prioritize:</strong> Pareto analysis. Fix the top 2 causes that account for 80% of loss. Don't attack everything at once.<br><br>
+          <strong>Step 5 — Solutions:</strong> For micro-stoppages — Autonomous maintenance (operator clean + inspect daily). For material handling — kanban system. For shift handover — 10-minute overlap protocol.<br><br>
+          <strong>Step 6 — Quick wins first:</strong> Implement the 2–3 changes that cost nothing and recover the most time. Show management results in 2 weeks.<br><br>
+          <strong>Step 7 — Control:</strong> Daily OEE board, visible on the floor. Supervisor review every morning.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Changeover Reduction — SMED in FMCG</span>
+      <span class="concept-tag tag-lean">LEAN</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="info-block">
+        <div class="info-label">SMED — Single Minute Exchange of Die</div>
+        <p>A systematic method to reduce changeover time below 10 minutes (single digit). The core insight: most changeover activities can be done WHILE the machine is still running (external), not requiring a machine stop (internal).</p>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>SMED Step</th><th>Action</th><th>Biscuit Factory Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1. Record</strong></td><td>Video the changeover. Every action, every walk, every wait.</td><td>Film the 45-minute Grade A to Grade B changeover</td></tr>
+          <tr><td><strong>2. Separate</strong></td><td>Classify each task as Internal (machine stopped) or External (can be done while running)</td><td>Pre-staging new die set = external. Cleaning baking chamber = internal</td></tr>
+          <tr><td><strong>3. Convert</strong></td><td>Move as many Internal tasks to External as possible</td><td>Pre-heat new die set while line still running. Pre-weigh next batch while baking</td></tr>
+          <tr><td><strong>4. Streamline</strong></td><td>Eliminate, simplify, parallelize remaining internal tasks</td><td>Two-person die changeover instead of one. Pre-prepared cleaning trolley beside line</td></tr>
+        </tbody>
+      </table>
+      <div class="info-block orange">
+        <div class="info-label">Real Impact — FMCG Calculation</div>
+        <p>Line runs 2 shifts (16 hours). 4 changeovers per day at 45 min each = 180 min lost. Reduce to 15 min each = 60 min lost. Gained: 120 min per day = 12.5% more available production time. At 1,200 units/hr, this equals 2,400 additional units per day with zero additional investment.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 7: KPIs ===== -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 07</div>
+    <h2 class="section-title"><span class="section-num">07</span>Factory KPIs & Data Analytics</h2>
+    <p class="section-desc">You must speak KPI fluently. Not just know the formulas — know what each number MEANS operationally and what management will do when it's red.</p>
+  </div>
+
+  <div class="concept-card open">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Complete KPI Reference — FMCG Production</span>
+      <span class="concept-tag tag-kpi">KPI</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <table class="data-table">
+        <thead><tr><th>KPI</th><th>Formula</th><th>Good / Bad</th><th>What Management Does</th></tr></thead>
+        <tbody>
+          <tr><td><strong>OEE</strong></td><td>Availability × Performance × Quality</td><td>85%+ world class | &lt;65% serious concern</td><td>Decompose to find biggest loss pillar. Daily review.</td></tr>
+          <tr><td><strong>Production Efficiency</strong></td><td>Actual Output / Planned Output × 100</td><td>95%+ good | &lt;85% requires action plan</td><td>Compare across shifts, lines, SKUs to find pattern</td></tr>
+          <tr><td><strong>Downtime %</strong></td><td>Downtime / Planned Time × 100</td><td>&lt;5% target | &gt;15% critical</td><td>Categorize planned vs unplanned. Target unplanned &lt;3%</td></tr>
+          <tr><td><strong>Yield</strong></td><td>Good Output / Total Material Input × 100</td><td>Industry-dependent. Biscuit: 96–98%</td><td>Track by batch, by shift. Yield drop = material waste investigation</td></tr>
+          <tr><td><strong>Rejection Rate</strong></td><td>Rejected Units / Total Produced × 100</td><td>&lt;1% excellent | &gt;3% process problem</td><td>Pareto of rejection reasons. Top 3 defect types get CAPA</td></tr>
+          <tr><td><strong>Capacity Utilization</strong></td><td>Actual Output / Maximum Capacity × 100</td><td>80–90% healthy | &gt;95% risky (no buffer) | &lt;70% inefficient</td><td>Below 70%: evaluate SKU rationalization or line consolidation</td></tr>
+          <tr><td><strong>MTBF</strong></td><td>Total Uptime / Number of Failures</td><td>Higher is better. Track trend.</td><td>If declining MTBF: increase PM frequency or schedule overhaul</td></tr>
+          <tr><td><strong>Changeover Time</strong></td><td>Actual time per changeover (minutes)</td><td>Target: &lt;20 min in lean FMCG</td><td>Track by SKU pair. High changeover SKUs may need scheduling consolidation</td></tr>
+          <tr><td><strong>CPOR</strong></td><td>Cost Per Output Run (direct cost per unit)</td><td>Must decrease QoQ</td><td>Any increase triggers cost investigation: energy, labor, waste, material</td></tr>
+        </tbody>
+      </table>
+      <div class="kpi-widget">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.1em">Interactive OEE Calculator</div>
+        <div class="grid-3" style="gap:12px;margin-bottom:16px">
+          <div><label style="font-size:12px;color:var(--text3);display:block;margin-bottom:4px">Availability %</label><input type="range" min="50" max="100" value="88" id="avail" oninput="calcOEE()" style="width:100%"><div style="font-family:var(--mono);font-size:13px;color:var(--accent3)" id="availVal">88%</div></div>
+          <div><label style="font-size:12px;color:var(--text3);display:block;margin-bottom:4px">Performance %</label><input type="range" min="50" max="100" value="82" id="perf" oninput="calcOEE()" style="width:100%"><div style="font-family:var(--mono);font-size:13px;color:var(--accent)" id="perfVal">82%</div></div>
+          <div><label style="font-size:12px;color:var(--text3);display:block;margin-bottom:4px">Quality Rate %</label><input type="range" min="50" max="100" value="97" id="qual" oninput="calcOEE()" style="width:100%"><div style="font-family:var(--mono);font-size:13px;color:var(--accent2)" id="qualVal">97%</div></div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:12px">
+          <div style="font-family:var(--mono);font-size:36px;font-weight:600" id="oeeResult">70.1%</div>
+          <div style="font-size:13px;color:var(--text3)" id="oeeGrade">Typical FMCG</div>
+        </div>
+        <div class="kpi-bar-wrap"><div class="kpi-bar" id="oeeBar" style="width:70%;background:var(--accent)"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 8: EXCEL & DIGITAL ===== -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 08</div>
+    <h2 class="section-title"><span class="section-num">08</span>Excel & Digital Operations</h2>
+    <p class="section-desc">In BD FMCG companies, production data lives in Excel. If you can't build a production dashboard fast, you're a liability. Know SAP basics too — companies like Unilever, Nestlé, ACI use it.</p>
+  </div>
+
+  <div class="concept-card open">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Excel for Production Engineers</span>
+      <span class="concept-tag tag-ops">OPS</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <table class="data-table">
+        <thead><tr><th>Function / Tool</th><th>Production Use Case</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>XLOOKUP / VLOOKUP</strong></td><td>Match SKU codes to names, match machine ID to category</td><td>=XLOOKUP(A2,SKU_Table,Name_Table) — Pull product name from SKU code in production log</td></tr>
+          <tr><td><strong>INDEX MATCH</strong></td><td>More flexible than VLOOKUP. Two-way lookups.</td><td>=INDEX(Output_Col,MATCH(Date,Date_Col,0)) — Find output for a specific date</td></tr>
+          <tr><td><strong>SUMIFS</strong></td><td>Sum production by multiple criteria</td><td>=SUMIFS(Output,Line,"Line 3",Shift,"Night",Date,">="&D1) — Total output for Line 3, Night Shift, this week</td></tr>
+          <tr><td><strong>Pivot Tables</strong></td><td>Analyze downtime by category, rejection by SKU, output by shift</td><td>Drag Downtime Reason to Rows, Duration to Values → instant Pareto source</td></tr>
+          <tr><td><strong>Conditional Formatting</strong></td><td>Visual dashboards — green/yellow/red based on KPI thresholds</td><td>OEE cell turns red if &lt;65%, yellow if 65-80%, green if &gt;80%</td></tr>
+          <tr><td><strong>COUNTIFS</strong></td><td>Count breakdowns, count rejection events by category</td><td>=COUNTIFS(Reason,"Mechanical",Shift,"Day") — How many mechanical breakdowns in day shift</td></tr>
+          <tr><td><strong>Charts — Pareto</strong></td><td>Build from Pivot data. Show top rejection reasons visually.</td><td>Bar chart of defect types sorted descending + cumulative % line</td></tr>
+          <tr><td><strong>Data Validation</strong></td><td>Dropdown lists for data entry — prevents typos in shift reports</td><td>Shift column only allows "Day", "Night", "Afternoon" — no free text</td></tr>
+        </tbody>
+      </table>
+      <div class="info-block orange">
+        <div class="info-label">Typical Weekly Production Report Structure</div>
+        <p>Sheet 1: Raw Data Entry (daily log — date, line, shift, planned output, actual output, downtime minutes, downtime reason, rejects, reject reason). Sheet 2: Pivot Summary (automated summary by line, by shift, by week). Sheet 3: KPI Dashboard (OEE trend, rejection trend, downtime Pareto — with conditional formatting). Sheet 4: Downtime Analysis (detail by machine with MTBF calculation).</p>
+      </div>
+      <div class="info-block purple">
+        <div class="info-label">SAP Basics for Production Engineers</div>
+        <p>Key transactions to know: <strong>COOIS</strong> — Production order status. <strong>MB51</strong> — Material document list (consumption tracking). <strong>CO11N</strong> — Goods confirmation (confirming production quantity). <strong>MM60</strong> — Inventory movements. <strong>PM01</strong> — Maintenance order creation. In BD FMCG companies using SAP (Unilever, Nestlé, Reckitt, BAT), production engineers are expected to confirm daily outputs in SAP. Know the flow: Production Order → Confirmation → Goods Issue → Goods Receipt.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 9: SAFETY ===== -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 09</div>
+    <h2 class="section-title"><span class="section-num">09</span>Safety, GMP & Factory Discipline</h2>
+    <p class="section-desc">Multinationals (Unilever, Nestlé, BAT, Reckitt) treat safety as non-negotiable. Saying "production comes first" in a safety question is an interview killer. Know the right answer.</p>
+  </div>
+
+  <div class="concept-card open">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">Safety Fundamentals — LOTO, PPE & EHS</span>
+      <span class="concept-tag tag-maint">SAFETY</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="info-block red">
+        <div class="info-label">LOTO — Lockout/Tagout</div>
+        <p>A safety procedure to isolate energy sources before maintenance or cleaning. When a machine is being serviced, the energy (electrical, hydraulic, pneumatic) must be physically locked out so it cannot be accidentally energized. Production engineers must ensure no operator is allowed to work on a machine without LOTO in place. Fatal accidents in FMCG factories often happen when maintenance is done on running machines without LOTO.</p>
+      </div>
+      <div class="grid-2">
+        <div class="info-block">
+          <div class="info-label">PPE by Job Area</div>
+          <p>Food production: hairnet, beard net, gloves, clean room shoes.<br>Chemical/paint: chemical-resistant gloves, goggles, respirator.<br>Maintenance: hard hat, safety shoes, earplugs in high noise areas.<br>Forklift zone: high-visibility vest mandatory.</p>
+        </div>
+        <div class="info-block green">
+          <div class="info-label">EHS Hierarchy of Controls</div>
+          <p>Most to least preferred: <strong>1. Elimination</strong> (remove hazard completely). <strong>2. Substitution</strong> (replace hazardous chemical). <strong>3. Engineering controls</strong> (guards, ventilation). <strong>4. Administrative</strong> (SOPs, training, rotation). <strong>5. PPE</strong> (last resort, not first).</p>
+        </div>
+      </div>
+      <div class="qa-block" onclick="toggleQA(this)">
+        <div class="qa-q">Interviewer: "You see an operator working on a machine without PPE. Production is behind target. What do you do?"</div>
+        <div class="qa-a">
+          <div class="qa-strong"><div class="qa-strong-label">✓ Strong Answer (what multinationals want to hear)</div><p>"Stop the work immediately. No production target justifies a safety risk. I'd approach the operator calmly, ask them to stop and put on proper PPE before continuing. I would not shout or embarrass them publicly. Then I'd understand why they were working without PPE — was it unavailable, uncomfortable, not in the habit? If PPE was unavailable, I'd get it immediately. I'd document the near-miss. At the next shift briefing, I'd address the culture: in our factory, production stops before safety is compromised, not the other way around. And I'd reflect on whether our safety culture and SOPs are clear enough."</p></div>
+          <div class="qa-weak"><div class="qa-weak-label">✗ Interview Killer Answer</div><p>"I'd ask them to quickly finish what they're doing and then put on PPE since we're behind target." — This will end the interview at a multinational. Immediate disqualification.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 10: MOCK QA ===== -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 10</div>
+    <h2 class="section-title"><span class="section-num">10</span>Technical Mock Interview — 100+ Questions</h2>
+    <p class="section-desc">These are real questions asked at Unilever, Nestlé, ACI, Akij, BAT, Marico, Reckitt interviews in Bangladesh. Strong and weak answers included.</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tab-ops-q')">Operations</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-lean-q')">Lean & Quality</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-maint-q')">Maintenance</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-kpi-q')">KPIs & Data</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-scenario-q')">Scenarios</button>
+  </div>
+
+  <div class="tab-pane active" id="tab-ops-q">
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q1: What is OEE and what is a world-class OEE target?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>OEE = Availability × Performance × Quality Rate. It measures how effectively a line is being used against its theoretical maximum. World class is 85%+. Most FMCG factories in Bangladesh realistically operate between 55–70%, with losses coming from frequent changeovers, power fluctuations, and higher rejection rates. The three pillars tell you WHERE to focus improvement efforts.</p></div><div class="qa-weak"><div class="qa-weak-label">✗ Weak</div><p>"OEE is Overall Equipment Effectiveness. It measures machine efficiency. 100% is the best." — Too vague. Doesn't know 85% world class, doesn't know the three components or what they mean operationally.</p></div><div class="qa-followup">Follow-up: "If OEE is 72% and you want to improve it — where do you start?" Answer: Decompose the three components. Whichever is lowest gets priority attention.</div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q2: What is the difference between productivity and efficiency?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>Productivity is output per unit of resource (units per labor hour, per machine hour). Efficiency is actual output vs planned/standard output as a percentage. A line can be highly efficient (producing at full speed) but low productivity (if it runs only 4 hours of an 8-hour shift). In a factory, we want both: high efficiency WHILE running AND high utilization of planned time.</p></div><div class="qa-weak"><div class="qa-weak-label">✗ Weak</div><p>"Productivity means working hard, efficiency means working smart." — A quote, not an operational definition.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q3: What is the difference between takt time and cycle time? When would they diverge?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>Takt time is the customer demand rate — how often you need to produce 1 unit to meet demand. Cycle time is how fast your process actually produces one unit. They diverge when demand spikes (takt time drops, forcing you to work faster or add shifts) or when process efficiency drops (cycle time increases beyond takt time, causing you to fall behind). In FMCG during Eid season, takt time may drop from 8 seconds to 5 seconds — the process must speed up or run extra time to catch up.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q4: You have a filling line that keeps building WIP between stations 2 and 3. What does this tell you?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>WIP buildup between two stations means station 3 is slower than station 2 — there's a pace mismatch. Station 3 is a potential bottleneck. I'd confirm with a time study across multiple cycles. Then I'd analyze WHY station 3 is slower: operator speed issue, machine speed issue, task complexity difference, or station 3 is actually processing complex tasks that require more time. Solution depends on root cause: either speed up station 3, slow down station 2, offload some tasks from station 3, or accept the WIP buffer as necessary and set a maximum WIP limit as a pull signal.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q5: What is capacity utilization and what does it mean if a factory runs at 95% capacity?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>Capacity utilization = Actual Output / Maximum Possible Output × 100. At 95%, the factory is running nearly flat out, which sounds good but is actually operationally risky. There's almost no buffer for machine breakdowns, rush orders, quality holds, or shift absences. Any disruption immediately impacts customer delivery. Ideal utilization in a well-managed FMCG factory is 80–90% — enough to be efficient but with a buffer for flexibility. At 95%+, management needs to either invest in additional capacity or reduce SKU count/order volume.</p></div></div></div>
+  </div>
+
+  <div class="tab-pane" id="tab-lean-q">
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q6: Name the 8 wastes of lean. Give an FMCG example for 3 of them.</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>DOWNTIME: Defects, Overproduction, Waiting, Non-utilized talent, Transportation, Inventory, Motion, Extra processing.<br><br>Three FMCG examples: <strong>Overproduction:</strong> Making 50,000 biscuit packs when only 40,000 were ordered — creates excess finished goods inventory, risk of expiry, storage cost. <strong>Motion:</strong> A packaging operator walking 8 steps to pick cartons from a central pallet instead of having them line-side — recoverable as pure productive time. <strong>Waiting:</strong> Shampoo filling line stops for 15 minutes every 2 hours waiting for the label printing machine to clear a paper jam — idle operator, idle filler.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q7: Why does 5S fail in most Bangladeshi factories?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong (shows real operational understanding)</div><p>5S fails because it's launched as an event, not embedded as a system. Four specific failure points: 1) Management does the Sort and Shine but skips Standardize — no photo standards, no audit checklists. 2) No sustainability mechanism — audits happen once then stop. 3) Operators aren't taught WHY — they see cleaning as extra work, not as inspection that prevents breakdown. 4) No visual management — workers don't know what the standard looks like. The fix isn't to redo Sort and Shine — it's to build the Standardize and Sustain mechanisms properly from day one.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q8: What is Kaizen? How is it different from a large improvement project?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>Kaizen is continuous, incremental improvement done by everyone at every level, every day. It's not a project — it's a culture. The key difference from a large project: Kaizen is small, cheap, fast, and operator-driven. A Kaizen improvement might be an operator suggesting they move a label roll holder 30cm closer — implemented in 10 minutes, saves 2 seconds per cycle. A large project might be installing a new filling machine — takes months, huge capital. Both have their place. World-class FMCG factories generate hundreds of Kaizens per year from the shop floor. It shows that operators are thinking, not just executing.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q9: Explain Poka-Yoke with two examples from a personal care products factory.</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>Poka-Yoke is mistake-proofing — designing the process so errors are impossible or immediately detected. Example 1 (Physical): Shampoo bottle caps for 200ml and 400ml variants have different neck diameters — the wrong cap literally cannot be fitted. No human checking needed. Example 2 (Automated): A vision sensor after the capping station checks that every bottle has a cap before it proceeds to labelling. Any uncapped bottle is automatically diverted. Both examples illustrate the spectrum from simple physical design to automated detection — both are Poka-Yoke but at different sophistication levels.</p></div></div></div>
+  </div>
+
+  <div class="tab-pane" id="tab-maint-q">
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q10: What is the difference between MTBF and MTTR? How do you improve each?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>MTBF (Mean Time Between Failures) = Total uptime ÷ Number of failures. Higher is better — means the machine runs longer before failing. Improved by better preventive maintenance, using quality spare parts, training operators in autonomous maintenance, and predictive maintenance. MTTR (Mean Time To Repair) = Total repair time ÷ Number of failures. Lower is better — means faster recovery. Improved by pre-stocked critical spare parts, trained maintenance technicians, documented troubleshooting guides per failure mode, and organized tool storage near machines. Both together determine Availability = MTBF/(MTBF+MTTR).</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q11: What's the difference between preventive and predictive maintenance?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>Preventive maintenance (PM) is time-based — replace parts or service machines at fixed intervals regardless of condition. E.g., replace conveyor belt every 1,000 running hours. Simple but may replace parts that still have useful life. Predictive maintenance (PdM) is condition-based — monitor real-time signals (vibration, temperature, oil quality, acoustic emissions) and replace only when data shows degradation approaching a threshold. E.g., bearing replacement triggered by vibration sensor exceeding limit. PdM is more efficient but requires sensors and data analysis capability. Most BD FMCG factories use PM. MNCs like Nestlé and BAT are moving towards PdM on critical equipment.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q12: A critical machine breaks down and the maintenance team says spare parts are unavailable for 3 days. What do you do as a production engineer?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>Immediate escalation: 1) Inform production manager and planning — revise production schedule. 2) Explore sourcing: Can we get the spare part faster through emergency procurement? Is there a local supplier? Can we borrow from another factory or plant? 3) Explore alternatives: Is there a backup machine or line that can be temporarily used? Can manual operations partially substitute? 4) Prioritize SKUs: Which orders are most critical? Focus available capacity on high-priority customers. 5) Document everything: breakdown time, spare part requirement, expected downtime — for future preventive action. 6) Root cause: Why was this spare part not in stock? Was it in the critical spares list? This should go into the maintenance spares review to prevent recurrence.</p></div></div></div>
+  </div>
+
+  <div class="tab-pane" id="tab-kpi-q">
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q13: A production manager asks you to explain why yield dropped from 97% to 92% this week. How do you analyze it?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>Systematic analysis: 1) Isolate WHEN it dropped — which shift, which day? Compare production logs. 2) Isolate WHAT dropped — which SKU, which line, which batch? If it's one batch — material issue. If all batches — process issue. 3) Check material inputs — did a new batch of raw material arrive this week? Different supplier? Different moisture/viscosity? 4) Check process parameters — any machine adjustments, any changeovers to new SKUs, any maintenance work done that altered settings? 5) Check quality data — what is the rejection reason? Underweight? Overfill? Damage? The rejection TYPE tells you the process cause. 6) Compare shifts — if one shift has 89% and another has 96%, it's a people or procedure issue on the low-performing shift.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q14: What does a Cpk of 0.8 tell you about a process?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>Cpk of 0.8 means the process is NOT capable — it is producing defects outside specification limits. Specifically, it tells you either the process spread is too wide for the specification, or the process is centered off-target (shifted toward one limit), or both. A Cpk below 1.0 requires immediate action: identify the source of variation, reduce spread, or re-center the process. In a pharma or food context, Cpk &lt;1.0 may trigger batch rejection and regulatory notification.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">Q15: How would you build a production KPI dashboard in Excel from scratch?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong</div><p>Four-step approach: 1) Design the raw data input structure — one row per shift, columns for: Date, Line, Shift, Planned Time, Actual Run Time, Planned Output, Actual Output, Downtime Duration, Downtime Category, Reject Quantity, Reject Reason. Use data validation dropdowns for all categorical fields. 2) Build summary pivot tables — output by week/line/shift, downtime Pareto by category, rejection Pareto by reason. 3) KPI calculation sheet — auto-calculate OEE (availability × performance × quality), efficiency %, downtime %, yield %, rejection rate for each shift/week. 4) Dashboard sheet — trend charts (OEE line chart, rejection bar chart), current week KPIs with conditional formatting (red/yellow/green), top 3 downtime reasons this week, target vs actual comparison. Refresh the pivot tables daily.</p></div></div></div>
+  </div>
+
+  <div class="tab-pane" id="tab-scenario-q">
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">S1: It's last week of Ramadan. Factory must deliver 500,000 units in 5 days. Equipment availability drops to 70% and you're short 4 operators. What's your plan?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong — Structured Crisis Management</div><p>Step 1: Calculate realistic capacity. 70% availability × planned shifts = actual production capacity. Can we realistically deliver 500K? Do the math first — don't promise what you can't deliver. Step 2: Maximize the constraint — at 70% availability, machines need priority attention. Zero tolerance for non-critical downtime. All PM tasks deferred (if safe to do so). Breakdown response time target under 15 minutes. Step 3: Manpower gap — request overtime authorization for existing operators. Check if quality/maintenance staff can temporarily support packaging lines. Temporary agency workers for non-critical roles if available. Step 4: Prioritize SKUs — which 500K units? If multiple SKUs, which has highest priority customer commitment? Produce high-priority SKUs first. Step 5: Communicate up and out — if target is genuinely unreachable, tell management now with data: "We can deliver 420K in 5 days. We need authorization for X overtime hours or Y additional resources to hit 500K." Never promise and fail silently.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">S2: Customer complaint: 3,000 units of a biscuit SKU have an off-taste. How do you respond?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong — CAPA + Traceability</div><p>Immediate: 1) Identify the batch code from customer complaint. Pull batch production record. 2) Quality hold — quarantine all unsold stock from same batch code across warehouse and customer stores. 3) Root cause investigation team: production, QC, R&D. Check raw material batch (especially fat/flavoring) used in that production run. Check oven temperature logs, mixing time records, any non-conformances during production. 4) Corrective action: If raw material issue — quarantine remaining stock of that material lot, notify supplier, test before use. If process issue — identify what changed and correct it. 5) Customer response: Honest communication with timeline. Replacement product arrangement. 6) Preventive action: Strengthen incoming raw material QC. Review sensory evaluation at production start. Update critical control points in HACCP plan if relevant.</p></div></div></div>
+    <div class="qa-block" onclick="toggleQA(this)"><div class="qa-q">S3: You join a new factory as production engineer. In your first week, what do you observe and how do you build your understanding?</div><div class="qa-a"><div class="qa-strong"><div class="qa-strong-label">✓ Strong — Shows Gemba Thinking</div><p>Week 1 framework: Day 1–2 (Observe, don't touch): Walk every production line during both shifts. No clipboards, no notebooks — just watch. Watch operators, watch machines, watch material flow, watch where inventory builds up, note where supervisors spend most time (that's usually where problems are). Day 3: Pull last 3 months of KPI data. OEE, rejection rate, downtime breakdown, yield. Identify the top 3 worst-performing weeks and find out WHY. Day 4: 30-minute structured conversation with each shift supervisor, maintenance team lead, QC team lead. Ask: "What's the one thing that wastes the most time every day?" Day 5: Combine your floor observations with the data. You'll have a clearer picture of real vs reported problems. Write your initial assessment privately — hold judgment until Week 3.</p></div></div></div>
+  </div>
+</div>
+
+<!-- ===== SECTION 11: CASE STUDIES ===== -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 11</div>
+    <h2 class="section-title"><span class="section-num">11</span>Factory Case Interview Studies</h2>
+    <p class="section-desc">Case interviews test how you think under pressure. Structure is more important than the perfect answer. Show your engineering logic.</p>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header"><span class="case-num">CASE 01</span><span class="case-title">Production target consistently missed — Beverage bottling line, 20% below target for 3 weeks</span></div>
+    <div class="case-body">
+      <div class="case-step"><span class="case-step-num">01</span><div class="case-step-content"><div class="case-step-label">Clarify the problem</div><div class="case-step-text">Is it consistently 20% below each shift, or is there variance? Which shift is worst? Has anything changed 3 weeks ago — new SKU, new operator, machine overhaul, change in raw material supplier?</div></div></div>
+      <div class="case-step"><span class="case-step-num">02</span><div class="case-step-content"><div class="case-step-label">Data collection</div><div class="case-step-text">Pull hourly production data for the last 3 weeks. Plot the data — does output drop at specific times (after shift change, mid-shift, after lunch)? Is the loss in ALL hours or in specific windows?</div></div></div>
+      <div class="case-step"><span class="case-step-num">03</span><div class="case-step-content"><div class="case-step-label">OEE decomposition</div><div class="case-step-text">Calculate Availability, Performance, Quality separately. If Availability is low — machine breakdown focus. If Performance is low (speed running at 75% rated) — micro-stoppages, speed adjustment investigation. If Quality is low — quality hold events consuming time.</div></div></div>
+      <div class="case-step"><span class="case-step-num">04</span><div class="case-step-content"><div class="case-step-label">Floor observation (Gemba)</div><div class="case-step-text">Spend 4 hours on the line with a stopwatch. In a typical beverage line, you'll usually find: repeated brief stoppages at the labeller or filler (not recorded as "breakdowns"), operators spending time away from their station, speed being run low "to be safe".</div></div></div>
+      <div class="case-step"><span class="case-step-num">05</span><div class="case-step-content"><div class="case-step-label">Root causes found (typical)</div><div class="case-step-text">Line speed running at 82% of rated due to operator habit (fear of jamming). 12 micro-stoppages per shift averaging 3 min each = 36 min lost. Shift changeover taking 25 min instead of 10 min. Total recoverable loss: ~61 min per shift = 12.7% of 8-hour shift.</div></div></div>
+      <div class="case-step"><span class="case-step-num">06</span><div class="case-step-content"><div class="case-step-label">Solutions & Actions</div><div class="case-step-text">Gradually increase line speed to 92% over 2 weeks (not 100% — allow a buffer). Address micro-stoppages: root cause each one (most will be labelling glue temp issue or conveyor jam). Reduce changeover: overlap 10-minute protocol. Measure weekly — communicate improvement publicly.</div></div></div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header"><span class="case-num">CASE 02</span><span class="case-title">High rejection rate — Paint manufacturing line, rejection jumping from 2% to 8% this month</span></div>
+    <div class="case-body">
+      <div class="case-step"><span class="case-step-num">01</span><div class="case-step-content"><div class="case-step-label">Immediate containment</div><div class="case-step-text">Hold suspect batches. Do not release to market until root cause known. Notify quality and management.</div></div></div>
+      <div class="case-step"><span class="case-step-num">02</span><div class="case-step-content"><div class="case-step-label">Stratify the rejection data</div><div class="case-step-text">What TYPE of rejection is it? Viscosity out of spec? Color variation? Particle contamination? Wrong fill weight? Each type points to a different root cause. Use Pareto — what's the #1 rejection reason?</div></div></div>
+      <div class="case-step"><span class="case-step-num">03</span><div class="case-step-content"><div class="case-step-label">When did it start? What changed?</div><div class="case-step-text">Compare this month vs last month production logs. New raw material batch? Changed pigment supplier? Equipment maintenance done? New operator? Temperature change in mixing room? Paint viscosity is highly sensitive to temperature.</div></div></div>
+      <div class="case-step"><span class="case-step-num">04</span><div class="case-step-content"><div class="case-step-label">Investigation result (example scenario)</div><div class="case-step-text">Color variation found to correlate with afternoon shift and specific pigment batch received 4 weeks ago. Incoming QC for that pigment batch was done but the tinting strength specification was not checked. The pigment has 12% lower tinting strength — requires formula adjustment.</div></div></div>
+      <div class="case-step"><span class="case-step-num">05</span><div class="case-step-content"><div class="case-step-label">CAPA</div><div class="case-step-text">Corrective: Adjust formula for remaining pigment stock. Re-test affected batches. Contact supplier for credit/replacement. Preventive: Update incoming QC specification to include tinting strength test. Reject supplier lots failing new spec. Update HACCP/critical quality parameters document.</div></div></div>
+    </div>
+  </div>
+
+  <div class="case-card">
+    <div class="case-header"><span class="case-num">CASE 03</span><span class="case-title">Operator conflict — Day shift and night shift supervisors blame each other for high downtime</span></div>
+    <div class="case-body">
+      <div class="case-step"><span class="case-step-num">01</span><div class="case-step-content"><div class="case-step-label">Don't take sides</div><div class="case-step-text">Blame between shifts is almost always a data problem — absence of objective records means subjectivity fills the gap. Your job is to make the data speak, not to judge.</div></div></div>
+      <div class="case-step"><span class="case-step-num">02</span><div class="case-step-content"><div class="case-step-label">Implement shift-handover log</div><div class="case-step-text">Create a structured handover form: machine condition at shift end, open issues, pending maintenance, last recorded KPIs. Both supervisors sign. This creates accountability and breaks the blame cycle with documented facts.</div></div></div>
+      <div class="case-step"><span class="case-step-num">03</span><div class="case-step-content"><div class="case-step-label">Analyze per-shift KPIs separately</div><div class="case-step-text">Pull downtime data by shift for last month. If night shift consistently has higher downtime, investigate: is it manpower quality, maintenance response time at night, raw material delivery timing, or a specific machine that deteriorates over the shift?</div></div></div>
+      <div class="case-step"><span class="case-step-num">04</span><div class="case-step-content"><div class="case-step-label">Address root cause, not personalities</div><div class="case-step-text">The management solution is process, not personnel. Make the problems visible on shared KPI boards. Hold both supervisors jointly accountable for weekly line performance — not shift-by-shift blame games.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 12: FLOOR THINKING ===== -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 12</div>
+    <h2 class="section-title"><span class="section-num">12</span>Factory Floor Thinking</h2>
+    <p class="section-desc">This is the hardest section for freshers. Textbooks describe the what. This section teaches how to see a factory the way an experienced production engineer sees it.</p>
+  </div>
+
+  <div class="concept-card open">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">What a Production Engineer Sees in 10 Minutes on the Floor</span>
+      <span class="concept-tag tag-ops">FLOOR</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="bn">Ekta experienced production engineer factory floor e ghure ashle 10 minute e onek kichu bujhe fele — data chhara. Eita hocche "Gemba eyes" develop kora. Interview te jodi tumi bolo "ami prothomei OEE data dekhbo", interviewer impressed hobe na. Karo practical bola dorkar: "ami prothomei floor e jabo, observe korbo, tarpor data."</div>
+      <table class="data-table">
+        <thead><tr><th>What They Observe</th><th>What It Signals</th><th>What It Might Mean</th></tr></thead>
+        <tbody>
+          <tr><td>Inventory piling up between two stations</td><td>Bottleneck downstream</td><td>Station after the pile is slower — need time study and balancing</td></tr>
+          <tr><td>Operators standing idle in a group</td><td>Machine stopped or changeover wait</td><td>Unplanned stoppage, or changeover process not pre-staged. Time waste.</td></tr>
+          <tr><td>Operator walking repeatedly to one location</td><td>Motion waste</td><td>Material not at point of use. Kanban/line-side storage opportunity.</td></tr>
+          <tr><td>Scrap/reject pile growing near a station</td><td>Process problem at that station</td><td>Machine parameter drift, material issue, operator error — needs RCA</td></tr>
+          <tr><td>Machine running at noticeably slow speed</td><td>Speed loss (OEE Performance hit)</td><td>Fear of jam, worn part limiting speed, overcautious operator. Investigate.</td></tr>
+          <tr><td>No production boards or visible KPIs</td><td>Weak management system</td><td>No hourly targets, no visual management, no accountability structure</td></tr>
+          <tr><td>Operators looking at phones or sitting</td><td>Lack of engagement</td><td>No work standards, lack of supervision, cultural management issue</td></tr>
+          <tr><td>Dust on machines, lubricants not labeled</td><td>Poor 5S — Cleaning = Inspection failing</td><td>No autonomous maintenance culture, small failures going unnoticed</td></tr>
+          <tr><td>Supervisor shouting at operators</td><td>Reactive, not preventive management</td><td>Problems are being firefought, not systematically solved</td></tr>
+          <tr><td>Clean aisles, labeled tools, boards updated</td><td>Strong 5S and visual management</td><td>Disciplined factory culture, management engagement visible</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><div class="callout-icon">🧠</div><div class="callout-text"><strong>The Gemba Walk Mindset:</strong> Go to the place where value is created. Observe before judging. Talk to operators — they know what's really happening. Data tells you WHAT happened. The floor tells you WHY. The best production engineers spend more time on the floor than in the office, especially in the first 3 months at a new job.</div></div>
+      <div class="info-block purple">
+        <div class="info-label">How to Sound Like You've Been on a Floor (Even If You Haven't)</div>
+        <p>Say "I'd go to the floor first and observe the flow" before saying "I'd pull the data." Mention operator conversations as an information source. Reference shift handover as a critical time for information gathering. Use production floor language: "line-side," "point of use," "flow," "bottleneck," "WIP buildup" — not just textbook terms like "inventory" and "process step."</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 13: INDUSTRY ===== -->
+<div class="section" id="s13">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 13</div>
+    <h2 class="section-title"><span class="section-num">13</span>Industry Specific Knowledge</h2>
+    <p class="section-desc">Know the basics of the industry you're interviewing for. A Nestlé interview vs a Berger Paints interview require different operational context.</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'tab-food')">Food FMCG</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-bev')">Beverage</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-pc')">Personal Care</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-paint')">Paint</button>
+    <button class="tab-btn" onclick="switchTab(this,'tab-pharma')">Pharma</button>
+  </div>
+
+  <div class="tab-pane active" id="tab-food">
+    <div class="info-block"><div class="info-label">Food FMCG — Key Operational Context</div><p>Companies: Nestlé, Olympic, Pran, ACI Foods, Arla, Square Food. Key process steps: Raw material receiving → Mixing/Blending → Forming/Shaping → Baking/Cooking → Cooling → Packaging → Quality Release → Dispatch.</p></div>
+    <div class="grid-2">
+      <div class="info-block green"><div class="info-label">Critical Quality Issues</div><ul><li>Foreign body contamination (metal detector mandatory in all FMCG food lines)</li><li>Fill weight variation (checkweighers)</li><li>Microbial contamination (GMP, HACCP)</li><li>Moisture ingress (packaging seal integrity)</li><li>Shelf life reduction from temperature abuse</li></ul></div>
+      <div class="info-block red"><div class="info-label">Operational Challenges</div><ul><li>Biscuit lines: oven temperature consistency critical. Seasonal flour moisture variation affects dough.</li><li>Dairy (Arla): CIP (Clean-in-Place) consumes significant production time. Cold chain management critical.</li><li>Confectionery: Temperature control in packaging area critical to prevent melting.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-bev">
+    <div class="info-block"><div class="info-label">Beverage — Bottling Line Operations</div><p>Companies: Coca-Cola BD, PepsiCo, PRAN Beverages. Process: Water treatment → Syrup preparation → Blending (carbonation for CSDs) → Filling → Capping → Labelling → Date coding → Packing → Palletizing.</p></div>
+    <div class="grid-2">
+      <div class="info-block green"><div class="info-label">Key Metrics</div><p>Fill level accuracy (±1mm). Brix measurement (sugar concentration). CO2 level (carbonated drinks). Torque on caps. Line speed (bottles per minute). Filler efficiency is usually the bottleneck machine in a bottling plant.</p></div>
+      <div class="info-block orange"><div class="info-label">Common Issues</div><p>Filler bowl contamination. Cap torque variation (leaking caps). Label adhesion in humid weather. CO2 pressure loss (flat drinks). CIP cycle compliance after flavor changeovers — critical for food safety.</p></div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-pc">
+    <div class="info-block"><div class="info-label">Personal Care — Shampoo, Toothpaste, Soap</div><p>Companies: Unilever, Marico, Reckitt, Square Toiletries. Process varies by product. Toothpaste: Batch mixing (RVM) → Tube filling → Crimping → Carton packing. Shampoo: Batch manufacturing in IBC → Filling → Capping → Labelling → Shrink wrapping.</p></div>
+    <div class="grid-2">
+      <div class="info-block purple"><div class="info-label">Critical Parameters</div><p>Viscosity is king in personal care. All filling, pumping, mixing operations depend on viscosity. Temperature changes viscosity significantly. A 5°C temperature drop can increase shampoo viscosity enough to cause fill weight deviation and nozzle clogging.</p></div>
+      <div class="info-block red"><div class="info-label">Common Production Problems</div><p>Under/overfill due to viscosity drift. Cap torque variation (incomplete sealing). Batch color variation (dye lot variation). Label wrinkle in humid conditions. Contamination risk during batch transfers.</p></div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-paint">
+    <div class="info-block"><div class="info-label">Paint Manufacturing — Berger, Jotun, ACI Paints</div><p>Process: Resin + pigment + additive + solvent mixing → Dispersion (grinding to target particle size) → Tinting (color adjustment) → Quality testing → Filling → Labelling.</p></div>
+    <div class="info-block orange"><div class="info-label">Key Quality Parameters</div><p>Viscosity (Krebs Units), Fineness of grind (particle size in microns), Hiding power, Gloss level, Dry time, Color (visual + spectrophotometer measurement against standard). Color management is the most complex — slight pigment lot variation can cause visible color mismatch.</p></div>
+    <div class="info-block red"><div class="info-label">Safety Critical in Paint</div><p>Solvent-based paints: highly flammable. Grounding of equipment mandatory. No sparks near mixing area. VOC (Volatile Organic Compound) exposure — respiratory protection. Hazardous waste disposal (solvent, pigment sludge). EHS compliance is stricter here than in food FMCG.</p></div>
+  </div>
+
+  <div class="tab-pane" id="tab-pharma">
+    <div class="info-block"><div class="info-label">Pharmaceutical Manufacturing Basics</div><p>Companies: Square Pharma, Incepta, Beximco, Renata, ACI Pharma. More regulated than FMCG. cGMP (current Good Manufacturing Practice) is the standard. DGDA (Bangladesh) approval required for facility and product.</p></div>
+    <div class="grid-2">
+      <div class="info-block purple"><div class="info-label">Key Differences from FMCG</div><p>Batch records mandatory for every lot. Cleanroom classification (ISO class) controls. Strict personnel hygiene and gowning procedures. Validation required before commercial production. Out-of-specification (OOS) results require formal investigation. Stability studies mandatory.</p></div>
+      <div class="info-block green"><div class="info-label">Critical Operations</div><p>Granulation, compression (tablets). Coating (film coating). Capsule filling. Sterile manufacturing (injectables — aseptic environment). Water for injection (WFI) system maintenance. Environmental monitoring (bioburden, particle count).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 14: BD REALITY ===== -->
+<div class="section" id="s14">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 14</div>
+    <h2 class="section-title"><span class="section-num">14</span>Bangladesh FMCG Interview Reality</h2>
+    <p class="section-desc">This section is based on how technical interviews actually go in BD. Not theory. Not LinkedIn advice. The real patterns, the real traps.</p>
+  </div>
+
+  <div class="concept-card open">
+    <div class="concept-header" onclick="toggleCard(this)">
+      <span class="concept-title">How BD FMCG Technical Interviews Are Actually Structured</span>
+      <span class="concept-tag tag-ops">REALITY</span>
+      <span class="concept-toggle">▾</span>
+    </div>
+    <div class="concept-body">
+      <div class="info-block">
+        <div class="info-label">Multinational Structure (Unilever, Nestlé, BAT, Reckitt)</div>
+        <p>Round 1: Online test — numerical reasoning, logical reasoning, situational judgment. Round 2: Technical panel interview — 2–3 interviewers (Production Manager + HR + sometimes Plant Manager). 45–60 minutes. Mix of technical questions, scenario questions, and case problems. Round 3: Final round — often with country/regional management. Focus on "can this person work in our culture and can they grow?"</p>
+      </div>
+      <div class="info-block green">
+        <div class="info-label">Local FMCG Structure (Akij, Square, Olympic, PRAN)</div>
+        <p>Usually 1–2 technical rounds. More direct — will test specific technical knowledge (GMP, production processes, OEE calculation). Factory tours are sometimes part of the interview. May ask about specific machinery (filling machines, packaging equipment) relevant to their operations. Less structured case interviews, more direct Q&A.</p>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>What Impresses BD Interviewers</th><th>What Kills BD Candidates</th></tr></thead>
+        <tbody>
+          <tr><td>Citing specific numbers: "A 1% yield improvement on a 10,000 unit/day line saves..."</td><td>Answering with only theory: "Lean manufacturing reduces waste and improves efficiency."</td></tr>
+          <tr><td>Mentioning floor observation before data analysis</td><td>"I would check the data first" — without mentioning going to the actual floor</td></tr>
+          <tr><td>Acknowledging challenges in implementation: "5S fails when..."</td><td>Making everything sound easy: "I would implement lean and solve all problems"</td></tr>
+          <tr><td>Asking smart clarifying questions before answering scenarios</td><td>Jumping to solutions without clarifying the problem</td></tr>
+          <tr><td>Connecting answers to business impact: cost, output, customer</td><td>Staying only at technical level, never connecting to business outcomes</td></tr>
+          <tr><td>Safety-first answer without hesitation when safety scenarios arise</td><td>Any hint that production comes before safety — immediate red flag at multinationals</td></tr>
+          <tr><td>Structured thinking: "I would first do A, then B, then C"</td><td>Rambling answers without structure or conclusion</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-block red">
+        <div class="info-label">How BUET/IPE/CUET Students Are Judged Differently</div>
+        <p>BUET students: Expected to have stronger analytical and engineering fundamentals. Interviewers give them harder quantitative problems. Risk: overconfidence, over-academic answers. IPE students: Expected to have stronger operations management knowledge. Interviewers test lean, production planning, systems thinking. Risk: good at frameworks, weak on floor-level practicality. Both: Interviewers check whether academic knowledge has been converted into floor-level practical thinking. The question that separates them: "Have you ever been to a real factory? What did you notice?" Honest + observant wins over memorized textbook answer.</p>
+      </div>
+
+      <div class="info-block purple">
+        <div class="info-label">Common Traps Interviewers Use</div>
+        <ul>
+          <li><strong>"What would you do on your first day?"</strong> Trap: They want "observe and listen" not "immediately implement improvements." Freshers who say they'd "fix things" immediately show arrogance, not competence.</li>
+          <li><strong>"OEE of 100% — is that good?"</strong> Trap: No. 100% OEE means you have zero buffer for maintenance, changeovers, or demand flexibility. Good answer: 85% is world class and still gives operational headroom.</li>
+          <li><strong>"Which is better — PM or breakdown maintenance?"</strong> Trap: Neither always. Context matters. The right answer explains both and when each applies.</li>
+          <li><strong>"Our line is 98% efficient. Should we be happy?"</strong> Trap: Ask about capacity utilization, changeover time, quality rate, and reject rate. 98% efficiency on a line running at only 60% of its potential speed is not impressive.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECTION 15: RAPID REVISION ===== -->
+<div class="section" id="s15">
+  <div class="section-header">
+    <div class="section-tag">// SECTION 15</div>
+    <h2 class="section-title"><span class="section-num">15</span>Rapid Revision Sheets</h2>
+    <p class="section-desc">Night before the interview. No new concepts. Just lock these in.</p>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'rev-ops')">Operations</button>
+    <button class="tab-btn" onclick="switchTab(this,'rev-lean')">Lean</button>
+    <button class="tab-btn" onclick="switchTab(this,'rev-quality')">Quality</button>
+    <button class="tab-btn" onclick="switchTab(this,'rev-maint')">Maintenance</button>
+    <button class="tab-btn" onclick="switchTab(this,'rev-formula')">Formulas</button>
+  </div>
+
+  <div class="tab-pane active" id="rev-ops">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+      <span class="rev-pill">OEE = A × P × Q</span>
+      <span class="rev-pill">85%+ = World Class OEE</span>
+      <span class="rev-pill">Takt = Available Time ÷ Demand</span>
+      <span class="rev-pill">Cycle Time &lt; Takt = OK</span>
+      <span class="rev-pill">Bottleneck limits the system</span>
+      <span class="rev-pill">WIP buildup = bottleneck downstream</span>
+      <span class="rev-pill">Capacity 80–90% = healthy</span>
+      <span class="rev-pill">Changeover = non-value-add time</span>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Term</th><th>One-Line Definition</th><th>Formula / Number to Know</th></tr></thead>
+      <tbody>
+        <tr><td>OEE</td><td>How effectively a line uses its planned time</td><td>A × P × Q | 85% = world class</td></tr>
+        <tr><td>Takt Time</td><td>How often 1 unit must be produced to match demand</td><td>Available Time ÷ Units Required</td></tr>
+        <tr><td>Cycle Time</td><td>Actual time to produce 1 unit</td><td>Must be ≤ Takt Time</td></tr>
+        <tr><td>Throughput</td><td>Good units produced per hour</td><td>Higher = better</td></tr>
+        <tr><td>Yield</td><td>Good output / total input</td><td>Target ≥95–98% in FMCG</td></tr>
+        <tr><td>Bottleneck</td><td>Slowest step — limits total output</td><td>Identify by inventory buildup or time study</td></tr>
+        <tr><td>Line Balance Efficiency</td><td>Total task time / (Stations × Cycle Time)</td><td>Target &gt;85%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-pane" id="rev-lean">
+    <div style="font-family:var(--mono);font-size:13px;color:var(--accent3);margin-bottom:12px;letter-spacing:0.05em">DOWNTIME — The 8 Wastes</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+      <span class="rev-pill">D — Defects</span>
+      <span class="rev-pill">O — Overproduction (worst waste)</span>
+      <span class="rev-pill">W — Waiting</span>
+      <span class="rev-pill">N — Non-utilized Talent</span>
+      <span class="rev-pill">T — Transportation</span>
+      <span class="rev-pill">I — Inventory</span>
+      <span class="rev-pill">M — Motion</span>
+      <span class="rev-pill">E — Extra Processing</span>
+    </div>
+    <div style="font-family:var(--mono);font-size:13px;color:var(--accent3);margin-bottom:12px;letter-spacing:0.05em">5S in Order</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+      <span class="rev-pill">1 — Sort (Seiri)</span>
+      <span class="rev-pill">2 — Set in Order (Seiton)</span>
+      <span class="rev-pill">3 — Shine (Seiso)</span>
+      <span class="rev-pill">4 — Standardize (Seiketsu)</span>
+      <span class="rev-pill">5 — Sustain (Shitsuke) ← hardest</span>
+    </div>
+    <div style="font-family:var(--mono);font-size:13px;color:var(--accent3);margin-bottom:12px;letter-spacing:0.05em">Key Lean Tools</div>
+    <table class="data-table">
+      <thead><tr><th>Tool</th><th>Purpose</th><th>One Sentence</th></tr></thead>
+      <tbody>
+        <tr><td>Kaizen</td><td>Continuous improvement</td><td>Small daily improvements by everyone</td></tr>
+        <tr><td>Kanban</td><td>Pull-based replenishment</td><td>Visual signal triggers material movement</td></tr>
+        <tr><td>JIT</td><td>Eliminate excess inventory</td><td>Right material, right time, right quantity</td></tr>
+        <tr><td>SMED</td><td>Reduce changeover below 10 min</td><td>Convert internal tasks to external</td></tr>
+        <tr><td>Poka-Yoke</td><td>Mistake proof the process</td><td>Make wrong action physically impossible</td></tr>
+        <tr><td>Gemba</td><td>Go to the actual place</td><td>Observe floor before analyzing data</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-pane" id="rev-quality">
+    <div style="font-family:var(--mono);font-size:13px;color:var(--accent3);margin-bottom:12px;letter-spacing:0.05em">DMAIC in 5 Words Each</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+      <span class="rev-pill">Define — Problem + CTQ + Scope</span>
+      <span class="rev-pill">Measure — Baseline data + Sigma level</span>
+      <span class="rev-pill">Analyze — Root cause (Fishbone + 5Why)</span>
+      <span class="rev-pill">Improve — Test solutions + Pilot</span>
+      <span class="rev-pill">Control — SPC + SOP + Handover</span>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Sigma Level</th><th>DPMO</th><th>Yield</th></tr></thead>
+      <tbody>
+        <tr><td>3σ</td><td>66,800</td><td>93.3% (typical BD factory)</td></tr>
+        <tr><td>4σ</td><td>6,210</td><td>99.4%</td></tr>
+        <tr><td>6σ</td><td>3.4</td><td>99.9997% (world class)</td></tr>
+      </tbody>
+    </table>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+      <span class="rev-pill">Cpk &lt;1.0 = NOT capable → fix now</span>
+      <span class="rev-pill">Cpk 1.0–1.33 = marginal</span>
+      <span class="rev-pill">Cpk &gt;1.33 = capable</span>
+      <span class="rev-pill">QA = Prevention | QC = Detection</span>
+      <span class="rev-pill">HACCP = Food Safety CCPs</span>
+      <span class="rev-pill">GMP = Minimum manufacturing standards</span>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="rev-maint">
+    <table class="data-table">
+      <thead><tr><th>Type</th><th>When</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td>Breakdown</td><td>After failure</td><td>Non-critical, low-cost equipment only</td></tr>
+        <tr><td>Preventive (PM)</td><td>Fixed schedule</td><td>Most FMCG production equipment</td></tr>
+        <tr><td>Predictive (PdM)</td><td>Condition monitoring signal</td><td>Critical, expensive machines with sensors</td></tr>
+        <tr><td>Autonomous (AM)</td><td>Daily by operator</td><td>All machines — foundation of TPM</td></tr>
+      </tbody>
+    </table>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+      <span class="rev-pill">MTBF = Uptime ÷ Failures (higher=better)</span>
+      <span class="rev-pill">MTTR = Repair Time ÷ Failures (lower=better)</span>
+      <span class="rev-pill">Availability = MTBF ÷ (MTBF + MTTR)</span>
+      <span class="rev-pill">LOTO before any maintenance work</span>
+      <span class="rev-pill">Breakdown response: Assess → Communicate → Mitigate → Document → RCA</span>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="rev-formula">
+    <div class="formula">OEE = Availability × Performance × Quality Rate</div>
+    <div class="formula">Availability = (Planned Time − Downtime) ÷ Planned Time × 100</div>
+    <div class="formula">Performance = (Actual Output × Ideal Cycle Time) ÷ Available Time × 100</div>
+    <div class="formula">Quality Rate = Good Units ÷ Total Units × 100</div>
+    <div class="formula">Takt Time = Available Production Time ÷ Customer Demand (units)</div>
+    <div class="formula">Yield = Good Output ÷ Total Input × 100</div>
+    <div class="formula">Rejection Rate = Rejected Units ÷ Total Produced × 100</div>
+    <div class="formula">MTBF = Total Uptime ÷ Number of Failures</div>
+    <div class="formula">MTTR = Total Repair Time ÷ Number of Failures</div>
+    <div class="formula">Machine Availability = MTBF ÷ (MTBF + MTTR) × 100</div>
+    <div class="formula">Capacity Utilization = Actual Output ÷ Maximum Capacity × 100</div>
+    <div class="formula">Cp = (USL − LSL) ÷ 6σ</div>
+    <div class="formula">Cpk = min[ (USL − μ) ÷ 3σ , (μ − LSL) ÷ 3σ ]</div>
+    <div class="formula">Line Balance Efficiency = Σ(Task Times) ÷ (N Stations × Cycle Time) × 100</div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+// Section navigation
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  } else {
+    // Find the nav button for this section
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'")) {
+        document.querySelectorAll('.nav-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      }
+    });
+  }
+  window.scrollTo(0, 0);
+}
+
+// Toggle concept cards
+function toggleCard(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+// Toggle QA blocks
+function toggleQA(block) {
+  block.classList.toggle('open');
+}
+
+// Switch tabs
+function switchTab(btn, paneId) {
+  const parent = btn.closest('.section') || document.body;
+  const tabBar = btn.closest('.tab-bar');
+  tabBar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  // Find the nearest set of tab panes
+  const section = btn.closest('.section');
+  if (section) {
+    section.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    const pane = section.querySelector('#' + paneId);
+    if (pane) pane.classList.add('active');
+  }
+}
+
+// OEE Calculator
+function calcOEE() {
+  const a = parseInt(document.getElementById('avail').value);
+  const p = parseInt(document.getElementById('perf').value);
+  const q = parseInt(document.getElementById('qual').value);
+  document.getElementById('availVal').textContent = a + '%';
+  document.getElementById('perfVal').textContent = p + '%';
+  document.getElementById('qualVal').textContent = q + '%';
+  const oee = (a * p * q / 10000).toFixed(1);
+  document.getElementById('oeeResult').textContent = oee + '%';
+  document.getElementById('oeeBar').style.width = oee + '%';
+  const oeeNum = parseFloat(oee);
+  let grade, color;
+  if (oeeNum >= 85) { grade = '🌟 World Class'; color = 'var(--accent3)'; }
+  else if (oeeNum >= 75) { grade = '✓ Good'; color = 'var(--accent)'; }
+  else if (oeeNum >= 65) { grade = '⚠ Typical FMCG'; color = 'var(--accent5)'; }
+  else { grade = '✗ Needs Improvement'; color = 'var(--accent4)'; }
+  document.getElementById('oeeGrade').textContent = grade;
+  document.getElementById('oeeGrade').style.color = color;
+  document.getElementById('oeeBar').style.background = color;
+}
+
+// Search functionality
+function doSearch(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) {
+    // Restore normal view
+    document.querySelectorAll('.concept-card').forEach(c => c.style.display = '');
+    return;
+  }
+  // Simple search — show cards containing query text
+  const allCards = document.querySelectorAll('.concept-card');
+  allCards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    if (text.includes(q)) {
+      card.style.display = '';
+      card.classList.add('open');
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Auto-open first card in each section
+document.querySelectorAll('.section').forEach(sec => {
+  const firstCard = sec.querySelector('.concept-card:not(.open)');
+  // Leave as-is
+});
+
+// Theme toggle
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light-mode');
+  document.getElementById('themeIcon').textContent = isLight ? '☀️' : '🌙';
+  document.getElementById('themeLabel').textContent = isLight ? 'LIGHT' : 'DARK';
+  try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch(e) {}
+}
+(function() {
+  try {
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.add('light-mode');
+      document.getElementById('themeIcon').textContent = '☀️';
+      document.getElementById('themeLabel').textContent = 'LIGHT';
+    }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
